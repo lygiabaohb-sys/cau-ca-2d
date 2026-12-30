@@ -39,10 +39,12 @@
     shop: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none"><path d="M3 9l2-5h14l2 5H3Z" fill="#fb7185"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4"/><rect x="9.5" y="13.5" width="5" height="7" rx="1" fill="#fde047"/></svg>`,
     dex: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none"><rect x="4" y="3.5" width="15" height="17" rx="2.5" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.5"/><path d="M8 3.5v17" stroke="#1d4ed8" stroke-width="2"/><circle cx="13.5" cy="11" r="2.6" fill="#ffd859"/></svg>`,
     map: `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2v-13Z" fill="#4ade80" stroke="#dcfce7" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.5v13" stroke="#15803d" stroke-width="1.5"/></svg>`,
+    crown: `<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M3 18L4.5 7l4.5 4.5L12 5l3 6.5L19.5 7 21 18H3Z" fill="#ffd859" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.7" fill="#ef4444"/><circle cx="7.5" cy="14.5" r="1.3" fill="#38bdf8"/><circle cx="16.5" cy="14.5" r="1.3" fill="#38bdf8"/></svg>`,
     close: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#e2f1ff" stroke-width="2.5" stroke-linecap="round"/></svg>`
   };
 
   // DOM
+  const phoneShell = document.getElementById('phone-shell');
   const spotIcoEl = document.getElementById('spot-ico');
   const spotLabel = document.getElementById('spot-label');
   const spotBonus = document.getElementById('spot-bonus');
@@ -62,6 +64,10 @@
   const mainActionLbl = document.getElementById('main-action-lbl');
   const chargeRingFg = document.getElementById('charge-ring-fg');
   const statusPill = document.getElementById('status-pill');
+  const bossBanner = document.getElementById('boss-banner');
+  const bossCrownIco = document.getElementById('boss-crown-ico');
+  const bossNameEl = document.getElementById('boss-name');
+  const bossTimerFill = document.getElementById('boss-timer-fill');
   const catchOverlay = document.getElementById('catch-overlay');
   const catchImg = document.getElementById('catch-img');
   const catchRarity = document.getElementById('catch-rarity');
@@ -86,6 +92,7 @@
   document.getElementById('dock-shop-ico').innerHTML = ICONS.shop;
   document.getElementById('dock-dex-ico').innerHTML = ICONS.dex;
   document.getElementById('dock-map-ico').innerHTML = ICONS.map;
+  if (bossCrownIco) bossCrownIco.innerHTML = ICONS.crown;
   sheetClose.innerHTML = ICONS.close;
   catchCloseBtn.innerHTML = ICONS.close;
 
@@ -167,6 +174,49 @@
     }
   ];
 
+  // Global Difficulty Multiplier (x2 harder!)
+  const GAME_DIFFICULTY = 2.0;
+
+  // Unique Map Bosses (spawning occasionally on each map; small fish flee to yield bait!)
+  const MAP_BOSSES = {
+    village: {
+      id: 'boss_village', fishId: 'carp', name: 'Cá Chép Hóa Rồng',
+      title: 'Thủ Lĩnh Hồ Làng', aura: '#f59e0b', glow: '#fde047',
+      kgMin: 12.5, kgMax: 19.8, scale: 2.35, depth: 425,
+      diffMult: 1.35, priceMult: 4.5, stayDuration: 42
+    },
+    sunset: {
+      id: 'boss_sunset', fishId: 'tuna', name: 'Ngừ Vương Hoàng Hôn',
+      title: 'Bá Chủ Sông Chiều', aura: '#fb7185', glow: '#fb923c',
+      kgMin: 48.0, kgMax: 74.0, scale: 2.65, depth: 510,
+      diffMult: 1.35, priceMult: 4.2, stayDuration: 42
+    },
+    night: {
+      id: 'boss_night', fishId: 'shark', name: 'Hắc Sa Vịnh Đêm',
+      title: 'Sát Thủ Ánh Trăng', aura: '#a855f7', glow: '#f43f5e',
+      kgMin: 95.0, kgMax: 145.0, scale: 2.85, depth: 565,
+      diffMult: 1.35, priceMult: 4.0, stayDuration: 44
+    },
+    coral: {
+      id: 'boss_coral', fishId: 'octopus', name: 'Kraken San Hô',
+      title: 'Chúa Tể Rạn Đá', aura: '#ec4899', glow: '#22d3ee',
+      kgMin: 115.0, kgMax: 175.0, scale: 2.95, depth: 595,
+      diffMult: 1.35, priceMult: 4.0, stayDuration: 44
+    },
+    storm: {
+      id: 'boss_storm', fishId: 'whale', name: 'Hải Vương Bão Tố',
+      title: 'Ác Mộng Biển Khơi', aura: '#38bdf8', glow: '#fde047',
+      kgMin: 340.0, kgMax: 510.0, scale: 3.25, depth: 635,
+      diffMult: 1.3, priceMult: 3.8, stayDuration: 46
+    },
+    abyss: {
+      id: 'boss_abyss', fishId: 'leviathan', name: 'Long Vương Vực Thẳm',
+      title: 'Cổ Thần Long Cung', aura: '#22d3ee', glow: '#ffd859',
+      kgMin: 680.0, kgMax: 990.0, scale: 3.45, depth: 675,
+      diffMult: 1.25, priceMult: 4.0, stayDuration: 48
+    }
+  };
+
   // Dynamic Weather Definitions
   const WEATHERS = {
     clear: { id: 'clear', name: 'Nắng đẹp', icon: 'sun',   wind: 0.25, waveAmp: 2.6, rainCount: 0,   storm: false, rareMult: 1.0 },
@@ -216,31 +266,680 @@
     { id: 'deeplamp',   name: 'Đèn Pin Biển Sâu', cost: 780, desc: 'Lưỡi câu phát sáng, tăng tầm hút cá sâu +45%.' }
   ];
 
-  // --- Audio ---
+  // --- Procedural Audio & Scene-Matched Ambient Soundscape ---
   let audioCtx = null;
   let soundOn = true;
 
-  function beep(type, f1, f2, dur, vol = 0.07) {
-    if (!soundOn) return;
+  function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function beep(type, f1, f2, dur, vol = 0.07) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(f1, now);
     osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
     g.gain.setValueAtTime(vol, now);
     g.gain.exponentialRampToValueAtTime(0.001, now + dur);
     osc.connect(g);
-    g.connect(audioCtx.destination);
+    g.connect(ac.destination);
     osc.start(now);
     osc.stop(now + dur);
   }
+
+  // Noise buffer cache for realistic rain, wind, thunder, waves & cicadas
+  const noiseBuffers = { white: null, pink: null, brown: null };
+
+  function getNoiseBuffer(kind) {
+    const ac = ensureAudio();
+    if (!ac) return null;
+    if (noiseBuffers[kind]) return noiseBuffers[kind];
+    const sr = ac.sampleRate;
+    const secs = kind === 'white' ? 3 : 4;
+    const len = sr * secs;
+    const buf = ac.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    if (kind === 'white') {
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    } else if (kind === 'pink') {
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11));
+        b6 = w * 0.115926;
+      }
+    } else {
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.024 * w) / 1.024;
+        data[i] = Math.max(-1, Math.min(1, last * 3.4));
+      }
+    }
+    noiseBuffers[kind] = buf;
+    return buf;
+  }
+
+  // Realistic multi-layered thunder & lightning strike
+  function playRealisticThunder(intensity = 1.0) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const whiteBuf = getNoiseBuffer('white');
+    const brownBuf = getNoiseBuffer('brown');
+    if (!whiteBuf || !brownBuf) return;
+
+    // 1. Sharp close lightning crackle (only on strong strikes)
+    if (intensity >= 0.65) {
+      const crackSrc = ac.createBufferSource();
+      crackSrc.buffer = whiteBuf;
+      const crackHp = ac.createBiquadFilter();
+      crackHp.type = 'bandpass';
+      crackHp.frequency.setValueAtTime(1750, now);
+      crackHp.Q.value = 0.7;
+      const crackGain = ac.createGain();
+      crackGain.gain.setValueAtTime(0.001, now);
+      crackGain.gain.linearRampToValueAtTime(0.19 * intensity, now + 0.015);
+      crackGain.gain.exponentialRampToValueAtTime(0.04 * intensity, now + 0.08);
+      crackGain.gain.linearRampToValueAtTime(0.13 * intensity, now + 0.11);
+      crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      crackSrc.connect(crackHp);
+      crackHp.connect(crackGain);
+      crackGain.connect(ac.destination);
+      crackSrc.start(now, Math.random() * 1.5, 0.32);
+    }
+
+    // 2. Deep rolling thunder rumble with sky echoes
+    const dur = 2.4 + Math.random() * 1.2;
+    const rumbleSrc = ac.createBufferSource();
+    rumbleSrc.buffer = brownBuf;
+    rumbleSrc.loop = true;
+    const rumbleLp = ac.createBiquadFilter();
+    rumbleLp.type = 'lowpass';
+    rumbleLp.frequency.setValueAtTime(210 * intensity + 60, now + 0.04);
+    rumbleLp.frequency.exponentialRampToValueAtTime(52, now + dur);
+
+    const rumbleGain = ac.createGain();
+    rumbleGain.gain.setValueAtTime(0.001, now);
+    rumbleGain.gain.linearRampToValueAtTime(0.32 * intensity, now + 0.14);
+    rumbleGain.gain.linearRampToValueAtTime(0.16 * intensity, now + 0.55);
+    rumbleGain.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.92);
+    rumbleGain.gain.linearRampToValueAtTime(0.09 * intensity, now + 1.55);
+    rumbleGain.gain.linearRampToValueAtTime(0.13 * intensity, now + 1.85);
+    rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    rumbleSrc.connect(rumbleLp);
+    rumbleLp.connect(rumbleGain);
+    rumbleGain.connect(ac.destination);
+    rumbleSrc.start(now, Math.random() * 2, dur + 0.05);
+
+    // 3. Sub-bass shockwave thump
+    const sub = ac.createOscillator();
+    const subG = ac.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(72, now + 0.03);
+    sub.frequency.exponentialRampToValueAtTime(26, now + 0.85);
+    subG.gain.setValueAtTime(0.16 * intensity, now + 0.03);
+    subG.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    sub.connect(subG);
+    subG.connect(ac.destination);
+    sub.start(now + 0.03);
+    sub.stop(now + 0.92);
+
+    if (intensity >= 0.7) haptic([40, 35, 25]);
+  }
+
+  // Night frog croak ("ộp... ộp!" resonant formant chorus)
+  function playFrogCroak(distant = false) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const count = Math.random() < 0.55 ? 2 : (Math.random() < 0.75 ? 3 : 1);
+    const baseF = 118 + Math.random() * 52;
+    const volScale = distant ? 0.5 : 1.0;
+
+    for (let i = 0; i < count; i++) {
+      const t = now + i * (0.24 + Math.random() * 0.09);
+      const dur = 0.17 + Math.random() * 0.06;
+      const osc = ac.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(baseF, t);
+      osc.frequency.exponentialRampToValueAtTime(baseF * 1.48, t + dur * 0.45);
+      osc.frequency.exponentialRampToValueAtTime(baseF * 0.92, t + dur);
+
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 5.2;
+      bp.frequency.setValueAtTime(340, t);
+      bp.frequency.exponentialRampToValueAtTime(780, t + dur * 0.42);
+      bp.frequency.exponentialRampToValueAtTime(360, t + dur);
+
+      // Throat flutter amplitude modulation (~30Hz)
+      const flutter = ac.createOscillator();
+      const flutterDepth = ac.createGain();
+      flutter.frequency.value = 28 + Math.random() * 8;
+      flutterDepth.gain.value = 0.024 * volScale;
+
+      const env = ac.createGain();
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.075 * volScale, t + 0.022);
+      env.gain.setValueAtTime(0.065 * volScale, t + dur * 0.65);
+      env.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      flutter.connect(flutterDepth);
+      flutterDepth.connect(env.gain);
+      osc.connect(bp);
+      bp.connect(env);
+      env.connect(ac.destination);
+
+      osc.start(t);
+      flutter.start(t);
+      osc.stop(t + dur + 0.02);
+      flutter.stop(t + dur + 0.02);
+    }
+  }
+
+  // Nocturnal owl hoot ("Hú... hú-hù..." hollow flute-like call with soft echo)
+  function playOwlHoot(spooky = false) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const pitch = spooky ? (315 + Math.random() * 45) : (395 + Math.random() * 55);
+    const notes = [
+      { delay: 0.0,  f1: pitch,        f2: pitch * 0.94, dur: 0.28, vol: 0.055 },
+      { delay: 0.48, f1: pitch * 1.06, f2: pitch * 0.80, dur: 0.56, vol: 0.062 },
+      // Soft distant echo
+      { delay: 0.86, f1: pitch * 1.05, f2: pitch * 0.80, dur: 0.45, vol: 0.018 }
+    ];
+
+    for (const n of notes) {
+      const t = now + n.delay;
+      const osc = ac.createOscillator();
+      const osc2 = ac.createOscillator();
+      const lp = ac.createBiquadFilter();
+      const env = ac.createGain();
+      const vib = ac.createOscillator();
+      const vibG = ac.createGain();
+
+      osc.type = 'sine';
+      osc2.type = 'triangle';
+      osc.frequency.setValueAtTime(n.f1, t);
+      osc.frequency.exponentialRampToValueAtTime(n.f2, t + n.dur);
+      osc2.frequency.setValueAtTime(n.f1 * 0.5, t);
+      osc2.frequency.exponentialRampToValueAtTime(n.f2 * 0.5, t + n.dur);
+
+      vib.frequency.value = 5.4;
+      vibG.gain.value = 5.5;
+      vib.connect(vibG);
+      vibG.connect(osc.frequency);
+
+      lp.type = 'lowpass';
+      lp.frequency.value = 820;
+
+      const mix2 = ac.createGain();
+      mix2.gain.value = 0.22;
+
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(n.vol, t + 0.07);
+      env.gain.setValueAtTime(n.vol * 0.85, t + n.dur * 0.65);
+      env.gain.exponentialRampToValueAtTime(0.001, t + n.dur);
+
+      osc.connect(lp);
+      osc2.connect(mix2);
+      mix2.connect(lp);
+      lp.connect(env);
+      env.connect(ac.destination);
+
+      osc.start(t);
+      osc2.start(t);
+      vib.start(t);
+      osc.stop(t + n.dur + 0.03);
+      osc2.stop(t + n.dur + 0.03);
+      vib.stop(t + n.dur + 0.03);
+    }
+  }
+
+  // Coastal seagull cry ("Kí-àaa... ka-ka!")
+  function playSeagull(distant = false) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const vScale = distant ? 0.52 : 1.0;
+    const base = 1480 + Math.random() * 340;
+    const calls = [
+      { delay: 0.0,  fStart: base,        fPeak: base * 1.42, fEnd: base * 0.68, dur: 0.44, vol: 0.048 * vScale },
+      { delay: 0.54, fStart: base * 1.12, fPeak: base * 1.28, fEnd: base * 0.72, dur: 0.20, vol: 0.038 * vScale }
+    ];
+    if (Math.random() < 0.6) {
+      calls.push({ delay: 0.80, fStart: base * 1.05, fPeak: base * 1.18, fEnd: base * 0.66, dur: 0.17, vol: 0.032 * vScale });
+    }
+
+    for (const c of calls) {
+      const t = now + c.delay;
+      const osc = ac.createOscillator();
+      const osc2 = ac.createOscillator();
+      const bp = ac.createBiquadFilter();
+      const env = ac.createGain();
+
+      osc.type = 'triangle';
+      osc2.type = 'sine';
+      osc.frequency.setValueAtTime(c.fStart, t);
+      osc.frequency.exponentialRampToValueAtTime(c.fPeak, t + c.dur * 0.26);
+      osc.frequency.exponentialRampToValueAtTime(c.fEnd, t + c.dur);
+      osc2.frequency.setValueAtTime(c.fStart * 1.012, t);
+      osc2.frequency.exponentialRampToValueAtTime(c.fPeak * 1.012, t + c.dur * 0.26);
+      osc2.frequency.exponentialRampToValueAtTime(c.fEnd * 1.012, t + c.dur);
+
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1650, t);
+      bp.frequency.exponentialRampToValueAtTime(1200, t + c.dur);
+      bp.Q.value = 3.0;
+
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(c.vol, t + 0.04);
+      env.gain.setValueAtTime(c.vol * 0.8, t + c.dur * 0.55);
+      env.gain.exponentialRampToValueAtTime(0.001, t + c.dur);
+
+      osc.connect(bp);
+      osc2.connect(bp);
+      bp.connect(env);
+      env.connect(ac.destination);
+
+      osc.start(t);
+      osc2.start(t);
+      osc.stop(t + c.dur + 0.02);
+      osc2.stop(t + c.dur + 0.02);
+    }
+  }
+
+  // Peaceful countryside songbird chirps
+  function playBirdChirp() {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const count = 2 + Math.floor(Math.random() * 3);
+    const root = 2500 + Math.random() * 850;
+    for (let i = 0; i < count; i++) {
+      const t = now + i * (0.11 + Math.random() * 0.07);
+      const dur = 0.07 + Math.random() * 0.05;
+      const osc = ac.createOscillator();
+      const env = ac.createGain();
+      osc.type = 'sine';
+      const f1 = root + (Math.random() - 0.5) * 450;
+      const f2 = f1 * (Math.random() < 0.5 ? 1.32 : 0.78);
+      osc.frequency.setValueAtTime(f1, t);
+      osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.032, t + 0.014);
+      env.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(env);
+      env.connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.01);
+    }
+  }
+
+  // Soft night crickets ("ri-ri-ri-ri")
+  function playCricketChirp() {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const pulses = 4 + Math.floor(Math.random() * 3);
+    const freq = 4050 + Math.random() * 320;
+    for (let i = 0; i < pulses; i++) {
+      const t = now + i * 0.058;
+      const osc = ac.createOscillator();
+      const env = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.018, t + 0.008);
+      env.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
+      osc.connect(env);
+      env.connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + 0.042);
+    }
+  }
+
+  // Deep abyssal whale / ocean resonance
+  function playAbyssCall() {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const dur = 1.9;
+    const osc = ac.createOscillator();
+    const lp = ac.createBiquadFilter();
+    const env = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(165, now);
+    osc.frequency.exponentialRampToValueAtTime(255, now + 0.65);
+    osc.frequency.exponentialRampToValueAtTime(120, now + dur);
+    lp.type = 'lowpass';
+    lp.frequency.value = 420;
+    env.gain.setValueAtTime(0.001, now);
+    env.gain.linearRampToValueAtTime(0.042, now + 0.35);
+    env.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(lp);
+    lp.connect(env);
+    env.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.04);
+  }
+
+  // Continuous Ambient Bed Controller (Rain, Wind, Waves, Cicadas, Abyss)
+  const Ambient = {
+    started: false,
+    master: null,
+    rainGain: null,
+    windGain: null,
+    windBp: null,
+    waterGain: null,
+    waterLp: null,
+    cicadaGain: null,
+    abyssGain: null,
+    wildlifeTimer: 2.2,
+    distantThunderTimer: 9.0,
+
+    init() {
+      if (this.started) return;
+      const ac = ensureAudio();
+      if (!ac) return;
+      const whiteBuf = getNoiseBuffer('white');
+      const pinkBuf = getNoiseBuffer('pink');
+      const brownBuf = getNoiseBuffer('brown');
+      if (!whiteBuf || !pinkBuf || !brownBuf) return;
+
+      this.master = ac.createGain();
+      this.master.gain.value = soundOn ? 1.0 : 0.0;
+      this.master.connect(ac.destination);
+
+      // 1. Rain Bed (mid rain body + high water-drop hiss)
+      this.rainGain = ac.createGain();
+      this.rainGain.gain.value = 0.0;
+      this.rainGain.connect(this.master);
+
+      const rainBody = ac.createBufferSource();
+      rainBody.buffer = pinkBuf;
+      rainBody.loop = true;
+      const rainHp = ac.createBiquadFilter();
+      rainHp.type = 'highpass';
+      rainHp.frequency.value = 780;
+      const rainLp = ac.createBiquadFilter();
+      rainLp.type = 'lowpass';
+      rainLp.frequency.value = 5400;
+      rainBody.connect(rainHp);
+      rainHp.connect(rainLp);
+      rainLp.connect(this.rainGain);
+      rainBody.start();
+
+      const rainHiss = ac.createBufferSource();
+      rainHiss.buffer = whiteBuf;
+      rainHiss.loop = true;
+      const hissBp = ac.createBiquadFilter();
+      hissBp.type = 'bandpass';
+      hissBp.frequency.value = 3400;
+      hissBp.Q.value = 0.85;
+      const hissSubG = ac.createGain();
+      hissSubG.gain.value = 0.35;
+      rainHiss.connect(hissBp);
+      hissBp.connect(hissSubG);
+      hissSubG.connect(this.rainGain);
+      rainHiss.start();
+
+      // 2. Howling / Gusting Wind Bed
+      this.windGain = ac.createGain();
+      this.windGain.gain.value = 0.0;
+      this.windGain.connect(this.master);
+
+      const windSrc = ac.createBufferSource();
+      windSrc.buffer = pinkBuf;
+      windSrc.loop = true;
+      this.windBp = ac.createBiquadFilter();
+      this.windBp.type = 'bandpass';
+      this.windBp.frequency.value = 340;
+      this.windBp.Q.value = 2.6;
+
+      const windLfo = ac.createOscillator();
+      const windLfoDepth = ac.createGain();
+      windLfo.frequency.value = 0.14;
+      windLfoDepth.gain.value = 185;
+      windLfo.connect(windLfoDepth);
+      windLfoDepth.connect(this.windBp.frequency);
+      windLfo.start();
+
+      windSrc.connect(this.windBp);
+      this.windBp.connect(this.windGain);
+      windSrc.start();
+
+      // 3. Ocean Surf / Gentle Water Lapping Bed
+      this.waterGain = ac.createGain();
+      this.waterGain.gain.value = 0.0;
+      this.waterGain.connect(this.master);
+
+      const waterSrc = ac.createBufferSource();
+      waterSrc.buffer = brownBuf;
+      waterSrc.loop = true;
+      this.waterLp = ac.createBiquadFilter();
+      this.waterLp.type = 'lowpass';
+      this.waterLp.frequency.value = 280;
+
+      const waveLfo = ac.createOscillator();
+      const waveLfoDepth = ac.createGain();
+      waveLfo.frequency.value = 0.15;
+      waveLfoDepth.gain.value = 135;
+      waveLfo.connect(waveLfoDepth);
+      waveLfoDepth.connect(this.waterLp.frequency);
+      waveLfo.start();
+
+      waterSrc.connect(this.waterLp);
+      this.waterLp.connect(this.waterGain);
+      waterSrc.start();
+
+      // 4. Peaceful Summer Cicadas Chorus ("Tiếng ve râm ran")
+      this.cicadaGain = ac.createGain();
+      this.cicadaGain.gain.value = 0.0;
+      this.cicadaGain.connect(this.master);
+
+      const cicadaAM = ac.createGain();
+      cicadaAM.gain.value = 0.72;
+      cicadaAM.connect(this.cicadaGain);
+
+      const cicadaFastLfo = ac.createOscillator();
+      const cicadaFastDepth = ac.createGain();
+      cicadaFastLfo.frequency.value = 17.5;
+      cicadaFastDepth.gain.value = 0.25;
+      cicadaFastLfo.connect(cicadaFastDepth);
+      cicadaFastDepth.connect(cicadaAM.gain);
+      cicadaFastLfo.start();
+
+      const cicadaSrc = ac.createBufferSource();
+      cicadaSrc.buffer = whiteBuf;
+      cicadaSrc.loop = true;
+
+      const cicBp1 = ac.createBiquadFilter();
+      cicBp1.type = 'bandpass';
+      cicBp1.frequency.value = 4350;
+      cicBp1.Q.value = 7.5;
+
+      const cicBp2 = ac.createBiquadFilter();
+      cicBp2.type = 'bandpass';
+      cicBp2.frequency.value = 5450;
+      cicBp2.Q.value = 8.5;
+
+      cicadaSrc.connect(cicBp1);
+      cicadaSrc.connect(cicBp2);
+      cicBp1.connect(cicadaAM);
+      cicBp2.connect(cicadaAM);
+      cicadaSrc.start();
+
+      // 5. Deep Abyssal Drone Bed
+      this.abyssGain = ac.createGain();
+      this.abyssGain.gain.value = 0.0;
+      this.abyssGain.connect(this.master);
+
+      const abOsc1 = ac.createOscillator();
+      const abOsc2 = ac.createOscillator();
+      const abLp = ac.createBiquadFilter();
+      abOsc1.type = 'sine';
+      abOsc2.type = 'triangle';
+      abOsc1.frequency.value = 56;
+      abOsc2.frequency.value = 84;
+      abLp.type = 'lowpass';
+      abLp.frequency.value = 140;
+      abOsc1.connect(abLp);
+      abOsc2.connect(abLp);
+      abLp.connect(this.abyssGain);
+      abOsc1.start();
+      abOsc2.start();
+
+      this.started = true;
+      this.sync(currentSpot(), currentWeather);
+    },
+
+    sync(spot, weather) {
+      if (!this.started || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const active = soundOn && !paused;
+      this.master.gain.setTargetAtTime(active ? 1.0 : 0.0, now, 0.25);
+
+      // Rain intensity
+      const rainTarget = weather.id === 'storm' ? 0.21 : (weather.id === 'rain' ? 0.115 : 0.0);
+      this.rainGain.gain.setTargetAtTime(rainTarget, now, 0.65);
+
+      // Wind intensity & whistle
+      const windTarget = weather.id === 'storm' ? 0.20 : (weather.id === 'windy' ? 0.105 : (weather.id === 'rain' ? 0.085 : 0.015));
+      this.windGain.gain.setTargetAtTime(windTarget, now, 0.7);
+      this.windBp.frequency.setTargetAtTime(weather.id === 'storm' ? 450 : (weather.id === 'windy' ? 370 : 280), now, 0.8);
+      this.windBp.Q.setTargetAtTime(weather.id === 'storm' ? 3.5 : 2.5, now, 0.8);
+
+      // Water / Ocean waves
+      const waterMap = { village: 0.025, sunset: 0.036, night: 0.055, coral: 0.075, storm: 0.115, abyss: 0.068 };
+      const waterTarget = (waterMap[spot.id] || 0.04) * (weather.id === 'storm' ? 1.35 : (weather.id === 'windy' ? 1.15 : 1.0));
+      this.waterGain.gain.setTargetAtTime(waterTarget, now, 0.8);
+
+      // Peaceful Cicadas ("tiếng ve râm ran những lúc trời yên bình")
+      let cicadaTarget = 0.0;
+      if (weather.id === 'clear') {
+        if (spot.id === 'village') cicadaTarget = 0.048;
+        else if (spot.id === 'sunset') cicadaTarget = 0.028;
+      } else if (weather.id === 'windy') {
+        if (spot.id === 'village') cicadaTarget = 0.015;
+        else if (spot.id === 'sunset') cicadaTarget = 0.008;
+      }
+      this.cicadaGain.gain.setTargetAtTime(cicadaTarget, now, 0.9);
+
+      // Abyssal mystical hum
+      this.abyssGain.gain.setTargetAtTime(spot.id === 'abyss' ? 0.032 : 0.0, now, 0.9);
+    },
+
+    tick(dt, spot, weather) {
+      if (!soundOn || !this.started || paused) return;
+
+      // Occasional distant thunder rumble during regular rain
+      if (weather.id === 'rain') {
+        this.distantThunderTimer -= dt;
+        if (this.distantThunderTimer <= 0) {
+          this.distantThunderTimer = 11 + Math.random() * 14;
+          playRealisticThunder(0.42);
+        }
+      }
+
+      // Scene-specific wildlife calls
+      this.wildlifeTimer -= dt;
+      if (this.wildlifeTimer > 0) return;
+
+      const calm = weather.id === 'clear' || weather.id === 'windy';
+      const r = Math.random();
+
+      if (spot.id === 'village') {
+        if (weather.id === 'clear') {
+          if (r < 0.72) playBirdChirp();
+          else playCricketChirp();
+          this.wildlifeTimer = 3.2 + Math.random() * 4.5;
+        } else if (weather.id === 'rain') {
+          if (r < 0.75) playFrogCroak(false);
+          this.wildlifeTimer = 3.6 + Math.random() * 4.8;
+        } else {
+          if (r < 0.5) playBirdChirp();
+          else playCricketChirp();
+          this.wildlifeTimer = 4.5 + Math.random() * 5.0;
+        }
+      } else if (spot.id === 'sunset') {
+        if (calm) {
+          if (r < 0.36) playFrogCroak(true);
+          else if (r < 0.68) playSeagull(true);
+          else playCricketChirp();
+          this.wildlifeTimer = 3.0 + Math.random() * 4.2;
+        } else {
+          if (r < 0.7) playFrogCroak(false);
+          this.wildlifeTimer = 3.8 + Math.random() * 4.5;
+        }
+      } else if (spot.id === 'night') {
+        if (calm) {
+          if (r < 0.44) playFrogCroak(false);
+          else if (r < 0.74) playOwlHoot(false);
+          else if (r < 0.92) playCricketChirp();
+          else playSeagull(true);
+          this.wildlifeTimer = 2.6 + Math.random() * 3.8;
+        } else {
+          if (r < 0.5) playFrogCroak(true);
+          else if (r < 0.78) playOwlHoot(false);
+          this.wildlifeTimer = 4.8 + Math.random() * 5.5;
+        }
+      } else if (spot.id === 'coral') {
+        if (calm) {
+          if (r < 0.78) playSeagull(false);
+          else playBirdChirp();
+          this.wildlifeTimer = 2.8 + Math.random() * 4.2;
+        } else {
+          if (r < 0.45) playSeagull(true);
+          this.wildlifeTimer = 5.0 + Math.random() * 5.5;
+        }
+      } else if (spot.id === 'storm') {
+        if (weather.id === 'windy' && r < 0.65) playSeagull(true);
+        else if (r < 0.25) playAbyssCall();
+        this.wildlifeTimer = 6.0 + Math.random() * 7.0;
+      } else if (spot.id === 'abyss') {
+        if (r < 0.55) playAbyssCall();
+        else if (r < 0.85 && weather.id !== 'storm') playOwlHoot(true);
+        this.wildlifeTimer = 4.8 + Math.random() * 6.0;
+      }
+    }
+  };
+
+  function unlockAudio() {
+    ensureAudio();
+    if (!Ambient.started) Ambient.init();
+    else Ambient.sync(currentSpot(), currentWeather);
+  }
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+  window.addEventListener('keydown', unlockAudio, { passive: true });
 
   const SFX = {
     cast: () => beep('triangle', 320, 640, 0.14, 0.06),
@@ -259,7 +958,39 @@
       beep('square', 987, 1318, 0.07, 0.05);
       setTimeout(() => beep('square', 1318, 1760, 0.11, 0.05), 60);
     },
-    thunder: () => { beep('sawtooth', 85, 32, 0.45, 0.09); haptic(35); }
+    thunder: (intensity = 1.0) => playRealisticThunder(intensity),
+    bossAppear: () => {
+      if (!soundOn) return;
+      const ac = ensureAudio();
+      if (!ac) return;
+      const now = ac.currentTime;
+      // Deep ominous sea-boss horn + sub rumble
+      [110, 165, 82].forEach((f, idx) => {
+        const osc = ac.createOscillator();
+        const lp = ac.createBiquadFilter();
+        const g = ac.createGain();
+        osc.type = idx === 2 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(f, now + idx * 0.04);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.72, now + 1.35);
+        lp.type = 'lowpass';
+        lp.frequency.value = 420;
+        g.gain.setValueAtTime(0.001, now + idx * 0.04);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.18 + idx * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(ac.destination);
+        osc.start(now + idx * 0.04);
+        osc.stop(now + 1.5);
+      });
+      haptic([80, 45, 110]);
+    },
+    bossCatch: () => {
+      [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => {
+        setTimeout(() => beep('triangle', f, f * 1.03, 0.18, 0.095), i * 80);
+      });
+      haptic([50, 35, 70, 35, 120]);
+    }
   };
 
   function haptic(pattern) {
@@ -315,7 +1046,8 @@
       spotId: 'village',
       basket: [],
       dex: {},
-      streak: 0
+      streak: 0,
+      bossKills: 0
     };
   }
 
@@ -350,16 +1082,18 @@
   let hook = { x: 210, y: WATER_Y, vx: 0, vy: 0, targetDepth: 420 };
   let hookedFish = null;
 
-  // Dynamic Reeling Minigame (trackH expands for bigger/harder fish!)
+  // Dynamic Reeling Minigame (x2 harder! trackH expands for bigger fish & Bosses)
   const reel = {
-    trackH: 195,
+    trackH: 215,
     barPos: 0.3,
     barVel: 0,
     fishPos: 0.45,
     fishTarget: 0.5,
     fishTimer: 0,
-    progress: 35,
-    sizeLabel: 'CÁ NHỎ'
+    surgeTimer: 2.5,
+    surgeActive: 0,
+    progress: 24,
+    sizeLabel: 'KÉO CÁ'
   };
 
   // Weather live state
@@ -370,6 +1104,13 @@
   let lightningAlpha = 0;
   let lightningBolt = null;
   let lightningCooldown = 5;
+
+  // Boss & Ambient Wildlife Visuals
+  let activeBoss = null;
+  let bossCooldown = 26 + Math.random() * 14;
+  let bossAlertFlash = 0;
+  let skyBirds = [];
+  let fireflies = [];
 
   let fishPool = [];
   let bubbles = [];
@@ -389,12 +1130,104 @@
   function currentOutfit() { return OUTFITS[state.outfitId] || OUTFITS[0]; }
   function hasAcc(id) { return state.accessories.includes(id); }
 
+  function getReelBarFrac(trackH) {
+    const effectiveBarH = (currentRod().barHeight + currentOutfit().barBonus) * 0.78;
+    return Math.min(0.36, effectiveBarH / trackH);
+  }
+
+  function updateBossBanner() {
+    if (!bossBanner) return;
+    if (activeBoss && !activeBoss.departing) {
+      bossBanner.classList.remove('hidden');
+      if (phoneShell) phoneShell.classList.add('boss-active');
+      if (bossNameEl) bossNameEl.textContent = `${activeBoss.bossName} (${activeBoss.kg}kg)`;
+      if (bossTimerFill) {
+        const pct = Math.max(0, Math.min(100, (activeBoss.stayLeft / activeBoss.stayMax) * 100));
+        bossTimerFill.style.width = `${pct.toFixed(1)}%`;
+      }
+    } else {
+      bossBanner.classList.add('hidden');
+      if (phoneShell) phoneShell.classList.remove('boss-active');
+    }
+  }
+
+  function clearBossState(nextDelay = 24 + Math.random() * 16) {
+    activeBoss = null;
+    bossCooldown = nextDelay;
+    bossAlertFlash = 0;
+    updateBossBanner();
+  }
+
+  function spawnMapBoss() {
+    const spot = currentSpot();
+    const cfg = MAP_BOSSES[spot.id];
+    if (!cfg) return;
+    const def = FISH_MAP[cfg.fishId];
+    if (!def) return;
+
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const x = dir === 1 ? -72 : W + 72;
+    // Keep Boss reachable with the player's current rod!
+    const maxReach = Math.max(WATER_Y + 135, currentRod().maxDepth - 22);
+    const y = Math.min(cfg.depth, maxReach);
+    const kg = +(cfg.kgMin + Math.random() * (cfg.kgMax - cfg.kgMin)).toFixed(1);
+
+    const bossEnt = {
+      def,
+      isBoss: true,
+      bossCfg: cfg,
+      bossName: cfg.name,
+      bossDiffMult: cfg.diffMult,
+      x,
+      y,
+      baseY: y,
+      dir,
+      sizeScale: cfg.scale,
+      kg,
+      speed: Math.max(46, def.speed * 0.88),
+      phase: Math.random() * Math.PI * 2,
+      stayLeft: cfg.stayDuration,
+      stayMax: cfg.stayDuration,
+      departing: false,
+      fleeing: false
+    };
+
+    // All small fish panic and flee out of the map to yield the bait to the Boss!
+    let panickedMarkers = 0;
+    for (const f of fishPool) {
+      if (f === hookedFish || f.isBoss) continue;
+      f.fleeing = true;
+      // Flee toward nearest safe edge away from boss entry
+      if (Math.abs(f.x - x) < 180) {
+        f.dir = dir;
+      } else {
+        f.dir = f.x < W * 0.5 ? -1 : 1;
+      }
+      f.fleeSpeed = Math.max(215, f.speed * 3.8);
+      if (panickedMarkers < 4) {
+        addFloater(f.x, f.y - 16, '!', '#fde047');
+        panickedMarkers++;
+      }
+    }
+
+    fishPool.push(bossEnt);
+    activeBoss = bossEnt;
+    bossAlertFlash = 1.0;
+
+    spawnFX('splash', dir === 1 ? 34 : W - 34, WATER_Y, 1.35);
+    addRipple(dir === 1 ? 34 : W - 34);
+    SFX.bossAppear();
+    showStatus('Cá bé chạy hết nhường mồi cho BOSS!');
+    updateBossBanner();
+  }
+
   function pickWeatherForSpot(spot) {
     const pool = spot.weatherPool;
     const key = pool[Math.floor(Math.random() * pool.length)];
     currentWeather = WEATHERS[key] || WEATHERS.clear;
     weatherTimer = 24 + Math.random() * 18;
     initWeatherParticles();
+    Ambient.sync(spot, currentWeather);
     updateHUD();
   }
 
@@ -421,6 +1254,31 @@
     }
   }
 
+  function initSceneWildlife(spot) {
+    skyBirds = [];
+    const birdCount = spot.id === 'coral' ? 3 : (spot.id === 'sunset' || spot.id === 'village' ? 2 : 0);
+    for (let i = 0; i < birdCount; i++) {
+      skyBirds.push({
+        x: Math.random() * W,
+        y: 48 + Math.random() * 92,
+        dir: Math.random() < 0.5 ? 1 : -1,
+        spd: 24 + Math.random() * 20,
+        wingPhase: Math.random() * Math.PI * 2,
+        scale: spot.id === 'coral' ? 1.15 : 0.85
+      });
+    }
+    fireflies = [];
+    const ffCount = spot.id === 'night' ? 14 : (spot.id === 'sunset' ? 6 : 0);
+    for (let i = 0; i < ffCount; i++) {
+      fireflies.push({
+        x: 16 + Math.random() * (W - 32),
+        y: WATER_Y - 12 - Math.random() * 78,
+        p: Math.random() * Math.PI * 2,
+        spd: 0.7 + Math.random() * 1.1
+      });
+    }
+  }
+
   function spawnFX(clipName, x, y, scale = 1.1) {
     if (!sprites.fx || !sprites.fx.meta.clips[clipName]) return;
     activeFX.push({ clipName, x, y, scale, elapsed: 0, frameIdx: 0 });
@@ -439,7 +1297,7 @@
     statusPill.textContent = msg;
     statusPill.classList.remove('hidden');
     clearTimeout(statusTimer);
-    statusTimer = setTimeout(() => statusPill.classList.add('hidden'), 2000);
+    statusTimer = setTimeout(() => statusPill.classList.add('hidden'), 2600);
   }
 
   function pickWeightedFish() {
@@ -474,18 +1332,21 @@
     const kg = +(def.minKg + (def.maxKg - def.minKg) * Math.min(1.35, specimenVar * spot.sizeMult * 0.65)).toFixed(2);
     fishPool.push({
       def,
+      isBoss: false,
+      fleeing: false,
       x,
       y,
       baseY: y,
       dir,
       sizeScale,
       kg,
-      speed: def.speed * (0.85 + Math.random() * 0.3) * (0.9 + spot.diffMult * 0.12),
+      speed: def.speed * 1.18 * (0.85 + Math.random() * 0.3) * (0.9 + spot.diffMult * 0.12),
       phase: Math.random() * Math.PI * 2
     });
   }
 
   function populateWater() {
+    clearBossState(22 + Math.random() * 14);
     fishPool = [];
     for (let i = 0; i < 13; i++) spawnFishEntity(true);
     bubbles = [];
@@ -506,6 +1367,7 @@
         p: Math.random() * Math.PI * 2
       });
     }
+    initSceneWildlife(currentSpot());
   }
 
   function rodTipPos() {
@@ -565,42 +1427,51 @@
     hookedFish = fishEnt;
     phase = 'reeling';
     const spot = currentSpot();
+    const isBoss = !!fishEnt.isBoss;
 
-    // Dynamic Tension Track Height based on Fish Species Difficulty & Actual Specimen Size (kg)!
-    // Small fish -> compact 195px (like before); Giant ocean fish -> expands up to 345px (much harder!)
-    const sizeWeight = Math.min(1, Math.log10(1 + fishEnt.kg) / 2.2); // 0..1
-    const diffFactor = Math.min(1, (fishEnt.def.difficulty * spot.diffMult - 0.65) / 3.2);
-    const complexity = Math.max(0, Math.min(1, sizeWeight * 0.55 + diffFactor * 0.55));
-    reel.trackH = Math.round(195 + complexity * 150); // 195px .. 345px
-    reel.sizeLabel = complexity > 0.72 ? 'QUÁI VẬT!' : (complexity > 0.42 ? 'CÁ LỚN!' : 'KÉO CÁ');
+    // Dynamic Tension Track Height (x2 harder scaling; Bosses expand up to 360px!)
+    const sizeWeight = Math.min(1, Math.log10(1 + fishEnt.kg) / 2.1);
+    const effDiff = fishEnt.def.difficulty * spot.diffMult * GAME_DIFFICULTY * (isBoss ? fishEnt.bossDiffMult : 1.0);
+    const diffFactor = Math.min(1, (effDiff - 1.0) / 5.5);
+    const complexity = Math.max(0, Math.min(1, sizeWeight * 0.5 + diffFactor * 0.55));
+    reel.trackH = isBoss ? Math.round(295 + complexity * 65) : Math.round(215 + complexity * 135);
+    reel.sizeLabel = isBoss ? 'BOSS!' : (complexity > 0.68 ? 'QUÁI VẬT!' : (complexity > 0.36 ? 'CÁ LỚN!' : 'KÉO CÁ'));
 
-    reel.barPos = 0.35;
+    reel.barPos = 0.32;
     reel.barVel = 0;
-    reel.fishPos = 0.45;
-    reel.fishTarget = 0.55;
-    reel.fishTimer = 0.3;
-    reel.progress = 32;
+    reel.fishPos = 0.48;
+    reel.fishTarget = 0.58;
+    reel.fishTimer = 0.22;
+    reel.surgeTimer = isBoss ? 1.8 : 3.2;
+    reel.surgeActive = 0;
+    reel.progress = isBoss ? 22 : 24;
 
-    spawnFX('bite_flash', hook.x, hook.y, 1.15);
-    spawnFX('splash', hook.x, WATER_Y, 1.0);
+    spawnFX('bite_flash', hook.x, hook.y, isBoss ? 1.55 : 1.15);
+    spawnFX('splash', hook.x, WATER_Y, isBoss ? 1.35 : 1.0);
     addRipple(hook.x);
-    showStatus(`${fishEnt.def.name} (${fishEnt.kg}kg) CẮN CÂU!`);
+    const displayName = isBoss ? `BOSS ${fishEnt.bossName}` : fishEnt.def.name;
+    showStatus(`${displayName} (${fishEnt.kg}kg) CẮN CÂU!`);
     SFX.bite();
     syncActionButton();
   }
 
   function completeCatch() {
-    const def = hookedFish.def;
+    const fishEnt = hookedFish;
+    const def = fishEnt.def;
+    const isBoss = !!fishEnt.isBoss;
     if (state.baitId !== 'worm') {
       state.baitCounts[state.baitId] = Math.max(0, (state.baitCounts[state.baitId] || 0) - 1);
       if (state.baitCounts[state.baitId] === 0) state.baitId = 'worm';
     }
 
-    const kg = hookedFish.kg;
+    const kg = fishEnt.kg;
     const priceMult = currentHat().priceMult * (hasAcc('sunglasses') ? 1.1 : 1.0) * (0.85 + currentSpot().sizeMult * 0.25);
-    const value = Math.round(def.price * priceMult * (0.85 + Math.min(0.8, kg / Math.max(1, def.maxKg) * 0.45)));
+    const baseValue = Math.round(def.price * priceMult * (0.85 + Math.min(0.8, kg / Math.max(1, def.maxKg) * 0.45)));
+    const value = isBoss ? Math.round(baseValue * fishEnt.bossCfg.priceMult) : baseValue;
 
     state.streak += 1;
+    if (isBoss) state.bossKills = (state.bossKills || 0) + 1;
+
     const prev = state.dex[def.id];
     const isNewRecord = !prev || kg > prev.maxKg;
     state.dex[def.id] = {
@@ -608,23 +1479,41 @@
       maxKg: Math.max(prev ? prev.maxKg : 0, kg)
     };
 
-    if (def.id === 'chest') {
+    if (def.id === 'chest' && !isBoss) {
       const bonusGold = value + Math.floor(Math.random() * 180);
       state.gold += bonusGold;
-      showCatchCelebration(def, `${kg} kg • +${bonusGold} Xu`, isNewRecord);
+      showCatchCelebration(def, `${kg} kg • +${bonusGold} Xu`, isNewRecord, null);
     } else {
-      state.basket.push({ fishId: def.id, kg, price: value });
-      showCatchCelebration(def, `${kg} kg • ${value} Xu`, isNewRecord);
+      state.basket.push({
+        fishId: def.id,
+        kg,
+        price: value,
+        isBoss,
+        bossName: isBoss ? fishEnt.bossName : undefined
+      });
+      showCatchCelebration(def, `${kg} kg • ${value} Xu`, isNewRecord, isBoss ? fishEnt.bossCfg : null);
     }
 
-    spawnFX('splash', boat.x + boat.facing * 36, WATER_Y, 1.2);
-    spawnFX('catch_gold', boat.x + boat.facing * 18, boat.y - 34, 1.35);
+    spawnFX('splash', boat.x + boat.facing * 36, WATER_Y, isBoss ? 1.5 : 1.2);
+    spawnFX('catch_gold', boat.x + boat.facing * 18, boat.y - 34, isBoss ? 1.7 : 1.35);
+    if (isBoss) {
+      spawnFX('catch_gold', boat.x - boat.facing * 12, boat.y - 44, 1.35);
+      addFloater(boat.x, boat.y - 54, `HẠ GỤC BOSS! +${value} Xu`, '#ffd859');
+      SFX.bossCatch();
+    } else {
+      SFX.catch();
+    }
     addRipple(boat.x + boat.facing * 36);
-    SFX.catch();
 
-    const idx = fishPool.indexOf(hookedFish);
+    const idx = fishPool.indexOf(fishEnt);
     if (idx !== -1) fishPool.splice(idx, 1);
-    spawnFishEntity(false);
+
+    if (isBoss) {
+      clearBossState(44 + Math.random() * 26);
+      showStatus(`Hạ gục BOSS ${fishEnt.bossName}! Đàn cá đang quay trở lại!`);
+    } else if (!activeBoss) {
+      spawnFishEntity(false);
+    }
 
     hookedFish = null;
     phase = 'idle';
@@ -635,9 +1524,20 @@
 
   function failCatch() {
     state.streak = 0;
-    showStatus('Tiếc quá! Cá đã giật đứt và chạy mất!');
     SFX.escape();
-    if (hookedFish) hookedFish.speed *= 1.7;
+    if (hookedFish) {
+      if (hookedFish.isBoss) {
+        hookedFish.departing = true;
+        hookedFish.dir = hookedFish.x < W * 0.5 ? -1 : 1;
+        showStatus(`BOSS ${hookedFish.bossName} đã giật đứt dây và lặn mất!`);
+        updateBossBanner();
+      } else {
+        hookedFish.speed *= 1.85;
+        showStatus('Tiếc quá! Cá đã giật đứt và chạy mất!');
+      }
+    } else {
+      showStatus('Tiếc quá! Cá đã giật đứt và chạy mất!');
+    }
     hookedFish = null;
     phase = 'idle';
     updateHUD();
@@ -645,18 +1545,20 @@
     saveState();
   }
 
-  function showCatchCelebration(def, metaText, isRecord) {
-    const r = RARITY_STYLE[def.rarity];
+  function showCatchCelebration(def, metaText, isRecord, bossCfg = null) {
+    const r = bossCfg
+      ? { label: 'BOSS MAP', bg: 'linear-gradient(90deg, #ef4444, #f59e0b)', color: '#fff' }
+      : RARITY_STYLE[def.rarity];
     catchImg.src = `assets/fish/base/frames/${def.id}.png`;
     catchRarity.textContent = r.label;
     catchRarity.style.background = r.bg;
     catchRarity.style.color = r.color;
-    catchName.textContent = def.name;
+    catchName.textContent = bossCfg ? bossCfg.name : def.name;
     catchMeta.textContent = metaText;
     catchRecord.classList.toggle('hidden', !isRecord);
     catchOverlay.classList.remove('hidden');
     clearTimeout(catchTimer);
-    catchTimer = setTimeout(() => catchOverlay.classList.add('hidden'), 6500);
+    catchTimer = setTimeout(() => catchOverlay.classList.add('hidden'), bossCfg ? 8000 : 6500);
   }
 
   function syncActionButton() {
@@ -684,11 +1586,24 @@
   // --- Update Loop ---
   function update(dt) {
     clock += dt;
+    const spot = currentSpot();
+
+    // Ambient wildlife & weather audio tick
+    Ambient.tick(dt, spot, currentWeather);
+
+    // Boss alert flash decay & periodic Boss spawn per map
+    if (bossAlertFlash > 0) bossAlertFlash = Math.max(0, bossAlertFlash - dt * 0.9);
+    if (!activeBoss) {
+      bossCooldown -= dt;
+      if (bossCooldown <= 0 && phase !== 'reeling') {
+        spawnMapBoss();
+      }
+    }
 
     // Weather cycle & storm lightning
     weatherTimer -= dt;
     if (weatherTimer <= 0) {
-      pickWeatherForSpot(currentSpot());
+      pickWeatherForSpot(spot);
     }
     if (currentWeather.rainCount > 0) {
       const windPush = currentWeather.wind * 110;
@@ -709,12 +1624,19 @@
         ws.y = 65 + Math.random() * (WATER_Y - 75);
       }
     }
+    for (const bird of skyBirds) {
+      bird.x += bird.dir * (bird.spd + currentWeather.wind * 10) * dt;
+      bird.y += Math.sin(clock * 2.2 + bird.wingPhase) * 6 * dt;
+      if (bird.dir === 1 && bird.x > W + 30) { bird.x = -30; bird.y = 48 + Math.random() * 88; }
+      else if (bird.dir === -1 && bird.x < -30) { bird.x = W + 30; bird.y = 48 + Math.random() * 88; }
+    }
+
     if (lightningAlpha > 0) lightningAlpha = Math.max(0, lightningAlpha - dt * 2.4);
     if (currentWeather.storm) {
       lightningCooldown -= dt;
       if (lightningCooldown <= 0) {
         lightningCooldown = 4.5 + Math.random() * 6.5;
-        lightningAlpha = 0.72;
+        lightningAlpha = 0.78;
         const bx = 60 + Math.random() * (W - 120);
         lightningBolt = [{ x: bx, y: 0 }];
         let cy = 0, cx = bx;
@@ -723,7 +1645,7 @@
           cx += (Math.random() - 0.5) * 34;
           lightningBolt.push({ x: cx, y: Math.min(WATER_Y, cy) });
         }
-        SFX.thunder();
+        SFX.thunder(1.0);
       }
     }
 
@@ -771,8 +1693,11 @@
       }
     }
 
-    // Fish swimming
-    while (fishPool.length < 13) spawnFishEntity(false);
+    // Fish swimming (no new small fish spawn while a Boss owns the waters!)
+    if (!activeBoss) {
+      while (fishPool.length < 13) spawnFishEntity(false);
+    }
+
     for (let i = fishPool.length - 1; i >= 0; i--) {
       const f = fishPool[i];
       if (f === hookedFish) {
@@ -780,6 +1705,66 @@
         f.y = hook.y + 4;
         continue;
       }
+
+      // Fleeing small fish sprint straight off-screen and ignore the bait!
+      if (f.fleeing) {
+        f.x += f.dir * (f.fleeSpeed || 230) * dt;
+        f.y = f.baseY + Math.sin(clock * 16 + f.phase) * 9;
+        if ((f.dir === 1 && f.x > W + 75) || (f.dir === -1 && f.x < -75)) {
+          fishPool.splice(i, 1);
+        }
+        continue;
+      }
+
+      // Boss Patrol, Bait Charge, and Departure
+      if (f.isBoss) {
+        if (!f.departing) {
+          f.stayLeft -= dt;
+          updateBossBanner();
+          if (f.stayLeft <= 0) {
+            f.departing = true;
+            f.dir = f.x < W * 0.5 ? -1 : 1;
+            showStatus(`BOSS ${f.bossName} đã rời khỏi vùng nước!`);
+            updateBossBanner();
+          }
+        }
+
+        if (f.departing) {
+          f.x += f.dir * f.speed * 2.35 * dt;
+          f.y = f.baseY + Math.sin(clock * 4 + f.phase) * 8;
+          if ((f.dir === 1 && f.x > W + 120) || (f.dir === -1 && f.x < -120)) {
+            fishPool.splice(i, 1);
+            if (activeBoss === f) clearBossState(42 + Math.random() * 26);
+          }
+          continue;
+        }
+
+        if (phase === 'sinking') {
+          const dx = hook.x - f.x;
+          const dy = hook.y - f.y;
+          const dist = Math.hypot(dx, dy);
+          const bossAttract = Math.max(125, 98 * currentBait().rareBoost * 0.72 * (hasAcc('deeplamp') ? 1.4 : 1.0));
+          if (dist < bossAttract) {
+            f.dir = dx >= 0 ? 1 : -1;
+            f.x += (dx / Math.max(1, dist)) * f.speed * 1.45 * dt;
+            f.y += (dy / Math.max(1, dist)) * f.speed * 1.15 * dt;
+            if (dist < 28 + f.sizeScale * 5) {
+              beginReeling(f);
+              break;
+            }
+            continue;
+          }
+        }
+
+        f.x += f.dir * f.speed * dt;
+        f.y = f.baseY + Math.sin(clock * 2.0 + f.phase) * 9;
+        // Patrol back and forth across screen until stay timer runs out
+        if (f.dir === 1 && f.x > W - 58) f.dir = -1;
+        else if (f.dir === -1 && f.x < 58) f.dir = 1;
+        continue;
+      }
+
+      // Normal fish attraction (only when not fleeing)
       if (phase === 'sinking') {
         const dx = hook.x - f.x;
         const dy = hook.y - f.y;
@@ -829,30 +1814,54 @@
       }
     } else if (phase === 'reeling' && hookedFish) {
       const rod = currentRod();
-      const effectiveBarH = rod.barHeight + currentOutfit().barBonus;
-      const barFrac = Math.min(0.48, effectiveBarH / reel.trackH);
-      const accel = holdingAction ? 2.65 : -2.15;
-      reel.barVel = Math.max(-1.4, Math.min(1.4, reel.barVel + accel * dt));
+      const isBoss = !!hookedFish.isBoss;
+      const barFrac = getReelBarFrac(reel.trackH);
+
+      // Snappy bar physics so skilled players can track x2 faster fish
+      const accel = holdingAction ? 3.35 : -2.75;
+      reel.barVel = Math.max(-1.68, Math.min(1.68, reel.barVel + accel * dt));
       reel.barPos += reel.barVel * dt;
       if (reel.barPos < 0) { reel.barPos = 0; reel.barVel *= -0.25; }
       if (reel.barPos > 1 - barFrac) { reel.barPos = 1 - barFrac; reel.barVel *= -0.2; }
 
-      const effDiff = hookedFish.def.difficulty * currentSpot().diffMult;
+      // x2 Difficulty Fish Fight AI + Boss/Epic Surge Dashes
+      const effDiff = hookedFish.def.difficulty * spot.diffMult * GAME_DIFFICULTY * (isBoss ? hookedFish.bossDiffMult : 1.0);
       reel.fishTimer -= dt;
       if (reel.fishTimer <= 0) {
-        reel.fishTimer = Math.max(0.24, 1.15 - effDiff * 0.24) + Math.random() * 0.4;
-        reel.fishTarget = 0.06 + Math.random() * 0.88;
+        reel.fishTimer = Math.max(0.16, 0.88 - Math.min(effDiff, 5.5) * 0.12) + Math.random() * 0.26;
+        reel.fishTarget = 0.05 + Math.random() * 0.90;
       }
-      const fDiff = reel.fishTarget - reel.fishPos;
-      reel.fishPos += Math.sign(fDiff) * Math.min(Math.abs(fDiff), (0.34 + effDiff * 0.24) * dt);
 
-      const inside = reel.fishPos >= reel.barPos - 0.035 && reel.fishPos <= reel.barPos + barFrac + 0.035;
-      if (inside) {
-        reel.progress = Math.min(100, reel.progress + (rod.fillRate + currentHat().fillBonus) * dt);
-      } else {
-        reel.progress = Math.max(0, reel.progress - (13 + effDiff * 4.2) * dt);
+      // Sudden surge bursts for Bosses and strong fish
+      let surgeMult = 1.0;
+      if (isBoss || effDiff >= 2.8) {
+        if (reel.surgeActive > 0) {
+          reel.surgeActive -= dt;
+          surgeMult = isBoss ? 1.42 : 1.28;
+        } else {
+          reel.surgeTimer -= dt;
+          if (reel.surgeTimer <= 0) {
+            reel.surgeActive = 0.36;
+            reel.surgeTimer = isBoss ? (2.1 + Math.random() * 1.4) : (3.2 + Math.random() * 2.0);
+            reel.fishTarget = reel.fishPos > 0.5 ? (0.06 + Math.random() * 0.22) : (0.72 + Math.random() * 0.22);
+          }
+        }
       }
-      hook.y = Math.max(WATER_Y + 20, hook.y + (Math.random() - 0.52) * 30 * dt);
+
+      const fishMoveSpd = Math.min(isBoss ? 1.72 : 1.48, (0.56 + Math.min(effDiff, 6.2) * 0.16) * surgeMult);
+      const fDiff = reel.fishTarget - reel.fishPos;
+      reel.fishPos += Math.sign(fDiff) * Math.min(Math.abs(fDiff), fishMoveSpd * dt);
+
+      // Tighter capture margin & x2 harder progress/drain balance
+      const inside = reel.fishPos >= reel.barPos - 0.015 && reel.fishPos <= reel.barPos + barFrac + 0.015;
+      if (inside) {
+        const fillBase = (rod.fillRate + currentHat().fillBonus) * 0.54 * (isBoss ? 0.82 : 1.0);
+        reel.progress = Math.min(100, reel.progress + fillBase * dt);
+      } else {
+        const drainRate = Math.min(isBoss ? 48 : 42, 18 + effDiff * 3.8);
+        reel.progress = Math.max(0, reel.progress - drainRate * dt);
+      }
+      hook.y = Math.max(WATER_Y + 20, hook.y + (Math.random() - 0.52) * (isBoss ? 44 : 34) * dt);
       if (reel.progress >= 100) completeCatch();
       else if (reel.progress <= 0) failCatch();
     }
@@ -1867,8 +2876,41 @@
     }
     ctx.globalAlpha = 1;
 
+    // Ambient gliding seagulls / countryside birds
+    if (skyBirds.length > 0 && currentWeather.id !== 'storm') {
+      ctx.strokeStyle = spot.id === 'sunset' ? 'rgba(65, 24, 48, 0.72)' : 'rgba(248, 252, 255, 0.85)';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      for (const b of skyBirds) {
+        const flap = Math.sin(clock * 7.5 + b.wingPhase) * 4.2 * b.scale;
+        const s = 6.5 * b.scale;
+        ctx.beginPath();
+        ctx.moveTo(b.x - s, b.y + flap);
+        ctx.quadraticCurveTo(b.x - s * 0.4, b.y - 3 * b.scale, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + s * 0.4, b.y - 3 * b.scale, b.x + s, b.y + flap);
+        ctx.stroke();
+      }
+    }
+
     // Distinct Shore Scenery
     drawSpotShoreScenery(spot);
+
+    // Night & Twilight Fireflies near shore
+    if (fireflies.length > 0 && currentWeather.rainCount === 0) {
+      for (const ff of fireflies) {
+        const glow = 0.25 + 0.75 * Math.abs(Math.sin(clock * 2.4 * ff.spd + ff.p));
+        const fx = ff.x + Math.sin(clock * 1.1 + ff.p) * 8;
+        const fy = ff.y + Math.cos(clock * 1.4 + ff.p) * 5;
+        ctx.fillStyle = `rgba(254, 240, 138, ${glow * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(250, 204, 21, ${glow * 0.28})`;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     // 2. Deep Underwater Gradient
     const water = ctx.createLinearGradient(0, WATER_Y, 0, H);
@@ -1920,19 +2962,58 @@
       ctx.stroke();
     }
 
-    // 3. Swimming Fish (scaled by map & specimen size!)
+    // 3. Swimming Fish & Map Bosses (scaled by map & specimen size!)
     ctx.imageSmoothingEnabled = false;
     for (const f of fishPool) {
       const img = sprites.fish[f.def.id];
       if (!img) continue;
       const fw = 32 * f.sizeScale;
       const fh = 24 * f.sizeScale;
-      const wiggle = 1 + Math.sin(clock * 8 + f.phase) * 0.04;
+      const wiggleFreq = f.fleeing ? 22 : (f.isBoss ? 6 : 8);
+      const wiggleAmp = f.fleeing ? 0.09 : 0.04;
+      const wiggle = 1 + Math.sin(clock * wiggleFreq + f.phase) * wiggleAmp;
+
+      // Panic bubble stream behind fleeing small fish
+      if (f.fleeing) {
+        ctx.fillStyle = 'rgba(220, 246, 255, 0.55)';
+        for (let k = 1; k <= 3; k++) {
+          ctx.beginPath();
+          ctx.arc(f.x - f.dir * (fw * 0.4 + k * 9), f.y + Math.sin(clock * 18 + k) * 3, 2.6 - k * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Dramatic Boss Aura + Orbiting Energy + Crown + Nameplate
+      if (f.isBoss && f.bossCfg) {
+        const pulse = 1 + Math.sin(clock * 4.5) * 0.12;
+        const rad = Math.max(fw, fh) * 0.85 * pulse;
+        const ag = ctx.createRadialGradient(f.x, f.y, rad * 0.15, f.x, f.y, rad);
+        ag.addColorStop(0, `${f.bossCfg.glow}66`);
+        ag.addColorStop(0.55, `${f.bossCfg.aura}33`);
+        ag.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = ag;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Orbiting boss embers
+        ctx.fillStyle = f.bossCfg.glow;
+        for (let o = 0; o < 4; o++) {
+          const ang = clock * 2.6 + o * (Math.PI / 2);
+          ctx.beginPath();
+          ctx.arc(f.x + Math.cos(ang) * (fw * 0.56), f.y + Math.sin(ang) * (fh * 0.48), 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
       ctx.save();
       ctx.translate(Math.round(f.x), Math.round(f.y));
       if (f.dir === 1) ctx.scale(-wiggle, 1);
       else ctx.scale(wiggle, 1);
-      if (f.def.rarity === 'mythic') {
+      if (f.isBoss && f.bossCfg) {
+        ctx.shadowColor = f.bossCfg.aura;
+        ctx.shadowBlur = 24;
+      } else if (f.def.rarity === 'mythic') {
         ctx.shadowColor = '#22d3ee';
         ctx.shadowBlur = 18;
       } else if (f.def.rarity === 'legendary') {
@@ -1944,6 +3025,33 @@
       }
       ctx.drawImage(img, -fw / 2, -fh / 2, fw, fh);
       ctx.restore();
+
+      // Golden Crown & Boss Label floating with the Boss
+      if (f.isBoss && f.bossCfg) {
+        const cx = Math.round(f.x);
+        const cy = Math.round(f.y - fh * 0.54 + Math.sin(clock * 5) * 2);
+        ctx.fillStyle = '#ffd859';
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - 10, cy);
+        ctx.lineTo(cx - 11, cy - 10);
+        ctx.lineTo(cx - 5, cy - 5);
+        ctx.lineTo(cx, cy - 13);
+        ctx.lineTo(cx + 5, cy - 5);
+        ctx.lineTo(cx + 11, cy - 10);
+        ctx.lineTo(cx + 10, cy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '900 10px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(7, 19, 32, 0.85)';
+        ctx.fillText(`BOSS ${f.bossName}`, cx + 1, Math.round(f.y + fh * 0.56) + 12);
+        ctx.fillStyle = f.bossCfg.glow;
+        ctx.fillText(`BOSS ${f.bossName}`, cx, Math.round(f.y + fh * 0.56) + 11);
+      }
     }
 
     // 4. Dynamic Storm/Wind Water Surface Waves
@@ -2009,14 +3117,14 @@
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(boat.x + boat.facing * 10, boat.y - 18 + bobY);
-    const bend = phase === 'reeling' ? 14 : (phase === 'charging' ? -12 * charge : 0);
+    const bend = phase === 'reeling' ? (hookedFish && hookedFish.isBoss ? 20 : 14) : (phase === 'charging' ? -12 * charge : 0);
     ctx.quadraticCurveTo(boat.x + boat.facing * 26, boat.y - 38 + bend + bobY, tip.x, tip.y + bend + bobY);
     ctx.stroke();
 
     // 6. Fishing Line + Bobber + Bait (+ Deep Lamp Glow!)
     if (phase !== 'idle' && phase !== 'charging') {
-      ctx.strokeStyle = 'rgba(240, 250, 255, 0.85)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = (hookedFish && hookedFish.isBoss) ? 'rgba(255, 224, 130, 0.95)' : 'rgba(240, 250, 255, 0.85)';
+      ctx.lineWidth = (hookedFish && hookedFish.isBoss) ? 2.0 : 1.5;
       ctx.beginPath();
       ctx.moveTo(tip.x, tip.y + bend + bobY);
       ctx.lineTo(hook.x, hook.y);
@@ -2046,7 +3154,7 @@
       ctx.stroke();
     }
 
-    // 7. Rain & Storm Lightning Overlay
+    // 7. Rain, Storm Lightning & Boss Arrival Vignette Overlay
     if (currentWeather.rainCount > 0) {
       ctx.strokeStyle = 'rgba(200, 235, 255, 0.45)';
       ctx.lineWidth = 1.2;
@@ -2069,31 +3177,39 @@
         ctx.stroke();
       }
     }
+    if (bossAlertFlash > 0.01) {
+      const vg = ctx.createRadialGradient(W / 2, H / 2, W * 0.28, W / 2, H / 2, H * 0.6);
+      vg.addColorStop(0, 'rgba(239, 68, 68, 0)');
+      vg.addColorStop(1, `rgba(239, 68, 68, ${bossAlertFlash * 0.36})`);
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    // 8. Dynamic Scaling Reeling Bar (Expands up to 345px for giant fish!)
+    // 8. Dynamic Scaling Reeling Bar (x2 difficulty & Boss surge indicator!)
     if (phase === 'reeling' && hookedFish) {
+      const isBoss = !!hookedFish.isBoss;
       const tx = W - 64;
       const th = reel.trackH;
-      const ty = Math.max(150, Math.min(300, 440 - th / 2));
+      const ty = Math.max(145, Math.min(300, 440 - th / 2));
       const tw = 30;
 
-      ctx.fillStyle = 'rgba(9, 24, 42, 0.9)';
+      ctx.fillStyle = isBoss ? 'rgba(32, 10, 22, 0.92)' : 'rgba(9, 24, 42, 0.9)';
       ctx.beginPath();
       ctx.roundRect(tx - 10, ty - 28, tw + 30, th + 38, 14);
       ctx.fill();
-      ctx.strokeStyle = th > 270 ? '#ff6b6b' : '#ffd859';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = reel.surgeActive > 0 ? '#ef4444' : (isBoss ? '#f59e0b' : (th > 280 ? '#ff6b6b' : '#ffd859'));
+      ctx.lineWidth = isBoss || reel.surgeActive > 0 ? 2.6 : 2;
       ctx.stroke();
 
-      ctx.fillStyle = th > 270 ? '#ff8787' : '#ffd859';
+      ctx.fillStyle = isBoss ? '#fde047' : (th > 280 ? '#ff8787' : '#ffd859');
       ctx.font = '900 9.5px -apple-system, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(reel.sizeLabel, tx + 5, ty - 10);
+      ctx.fillText(reel.surgeActive > 0 ? 'VÙNG VẪY!' : reel.sizeLabel, tx + 5, ty - 10);
 
       ctx.fillStyle = '#0c2745';
       ctx.fillRect(tx, ty, tw, th);
 
-      const effectiveBarH = Math.min(th * 0.48, rod.barHeight + currentOutfit().barBonus);
+      const effectiveBarH = getReelBarFrac(th) * th;
       const barY = ty + th - (reel.barPos * th) - effectiveBarH;
       ctx.fillStyle = 'rgba(74, 222, 128, 0.84)';
       ctx.fillRect(tx + 2, barY, tw - 4, effectiveBarH);
@@ -2200,14 +3316,17 @@
       let total = 0;
       state.basket.forEach((item, idx) => {
         const def = FISH_MAP[item.fishId];
-        const r = RARITY_STYLE[def.rarity];
+        const r = item.isBoss
+          ? { label: 'BOSS', bg: 'linear-gradient(90deg, #ef4444, #f59e0b)', color: '#fff' }
+          : RARITY_STYLE[def.rarity];
+        const displayName = item.isBoss && item.bossName ? item.bossName : def.name;
         total += item.price;
         const card = document.createElement('div');
-        card.className = 'sheet-card';
+        card.className = item.isBoss ? 'sheet-card boss-card' : 'sheet-card';
         card.innerHTML = `
-          <div class="card-art"><img src="assets/fish/base/frames/${def.id}.png" alt="${def.name}"></div>
+          <div class="card-art"><img src="assets/fish/base/frames/${def.id}.png" alt="${displayName}"></div>
           <div class="card-info">
-            <h4>${def.name} <span class="rarity-pill" style="background:${r.bg};color:${r.color};margin:0;">${r.label}</span></h4>
+            <h4>${displayName} <span class="rarity-pill" style="background:${r.bg};color:${r.color};margin:0;">${r.label}</span></h4>
             <p>Nặng ${item.kg} kg</p>
           </div>
           <button class="act-btn gold">+${item.price} Xu</button>
@@ -2377,6 +3496,8 @@
     openSheet('map', 'Bản Đồ 6 Vùng Biển', c => {
       SPOTS.forEach(sp => {
         const active = state.spotId === sp.id;
+        const boss = MAP_BOSSES[sp.id];
+        const diffDisp = +(sp.diffMult * GAME_DIFFICULTY).toFixed(1);
         const card = document.createElement('div');
         card.className = 'sheet-card';
         card.innerHTML = `
@@ -2385,7 +3506,8 @@
           </div>
           <div class="card-info">
             <h4>${sp.idx + 1}. ${sp.name}</h4>
-            <p>Cỡ cá x${sp.sizeMult} • Độ khó x${sp.diffMult} • Hiếm x${sp.rareBonus}</p>
+            <p>Cỡ cá x${sp.sizeMult} • Khó x${diffDisp} • Hiếm x${sp.rareBonus}</p>
+            ${boss ? `<p style="color:#fde047;font-weight:700;">Boss: ${boss.name}</p>` : ''}
           </div>
           <button class="act-btn ${active ? 'muted' : 'blue'}">${active ? 'Đang ở đây' : 'Đi tới'}</button>
         `;
@@ -2477,6 +3599,8 @@
   document.getElementById('btn-spot-pill').addEventListener('click', openSpotsSheet);
   btnSound.addEventListener('click', () => {
     soundOn = !soundOn;
+    if (soundOn) unlockAudio();
+    else Ambient.sync(currentSpot(), currentWeather);
     updateHUD();
   });
   sheetClose.addEventListener('click', closeSheet);
@@ -2491,6 +3615,7 @@
   document.addEventListener('visibilitychange', () => {
     paused = document.hidden;
     if (!paused) lastT = performance.now();
+    Ambient.sync(currentSpot(), currentWeather);
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

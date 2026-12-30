@@ -148,26 +148,120 @@ html, body {
 
 .hud-subrow {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
 .mini-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background: rgba(8, 22, 38, 0.62);
   border: 1px solid rgba(155, 210, 255, 0.2);
   backdrop-filter: blur(8px);
   border-radius: 999px;
-  padding: 3px 9px 3px 6px;
-  font-size: 11px;
+  padding: 3px 7px 3px 5px;
+  font-size: 10px;
   font-weight: 700;
   color: #dff0ff;
+  white-space: nowrap;
+  min-width: 0;
 }
-.mini-ico { width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; }
-.streak-chip { border-color: rgba(255, 145, 77, 0.45); color: #ffd0a6; }
+.mini-ico { width: 13px; height: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.streak-chip { border-color: rgba(255, 145, 77, 0.45); color: #ffd0a6; flex-shrink: 0; }
 .weather-chip { border-color: rgba(92, 225, 255, 0.45); color: #b8eeff; }
+
+/* Boss Alert Banner */
+#boss-banner {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(306px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(69, 10, 26, 0.92), rgba(24, 12, 36, 0.92));
+  border: 1.5px solid #f59e0b;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  animation: bossPulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes bossPulse {
+  from { box-shadow: 0 6px 18px rgba(239, 68, 68, 0.32), 0 0 0 0 rgba(245, 158, 11, 0.35); }
+  to { box-shadow: 0 8px 26px rgba(239, 68, 68, 0.58), 0 0 14px 2px rgba(245, 158, 11, 0.45); }
+}
+
+.boss-crown {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.boss-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boss-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+#boss-name {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fef08a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boss-timer-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+#boss-timer-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #fde047);
+  transition: width 0.12s linear;
+}
+
+.boss-card {
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  background: linear-gradient(135deg, rgba(64, 18, 32, 0.88), rgba(20, 46, 74, 0.88)) !important;
+}
 
 /* Floating Status Pill */
 #status-pill {
@@ -179,13 +273,21 @@ html, body {
   background: rgba(10, 24, 42, 0.9);
   border: 1.5px solid var(--gold);
   border-radius: 999px;
-  padding: 6px 16px;
-  font-size: 13px;
+  padding: 6px 14px;
+  max-width: calc(100% - 20px);
+  font-size: 12px;
   font-weight: 800;
   color: var(--gold);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: top 0.18s ease;
+}
+
+#phone-shell.boss-active #status-pill {
+  top: 142px;
 }
 
 /* Compact Dismissible Catch Notification Card */
@@ -198,6 +300,11 @@ html, body {
   display: flex;
   justify-content: center;
   pointer-events: none;
+  transition: top 0.18s ease;
+}
+
+#phone-shell.boss-active #catch-overlay {
+  top: 142px;
 }
 
 .catch-modal {
