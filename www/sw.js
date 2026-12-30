@@ -1,10 +1,11 @@
-const CACHE = 'cau-ca-2d-v5';
+const CACHE = 'cau-ca-2d-v6';
 const CORE = [
   './',
   './index.html',
   './style.css',
   './game.js',
   './manifest.json',
+  './privacy.html',
   './assets/fx/clips.json'
 ];
 

@@ -786,3 +786,7 @@ html, body {
 }
 
 .hidden { display: none !important; }
+
+/* Privacy link in the existing sheet, outside gameplay controls. */
+.privacy-link { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 14px; padding: 6px 10px; color: #c7e0f7; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; border-top: 1px solid rgba(145, 212, 255, 0.16); }
+.privacy-link:focus-visible { outline: 2px solid #ffd859; outline-offset: -2px; border-radius: 6px; }
