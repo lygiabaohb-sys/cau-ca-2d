@@ -1,0 +1,332 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "codeart2d/fx_build.py",
+  "spec_sha256": "f8e27d833c0ed16606ec4b6f8a63ce8aa8e8e03c69d28505edd601348a567e15",
+  "renderer": {
+    "backend": "resvg_py",
+    "name": "resvg-py",
+    "version": "0.5.0",
+    "engine": "resvg 0.48.1",
+    "zoom": 1,
+    "size": [
+      64,
+      64
+    ],
+    "route": "pixel",
+    "coverage_ss": 8,
+    "coverage": 0.5,
+    "finish": "codeart_core.pixel_finish route D"
+  },
+  "palette": {
+    "colors": {
+      "white": "#ffffff",
+      "ice": "#b3f4ff",
+      "aqua": "#4bc8ff",
+      "deep": "#206bc4",
+      "gold": "#ffd94a",
+      "amber": "#f5962c",
+      "red": "#e3394a"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "frames/splash-00.png",
+      "sha256": "94df12222d44ec61082ef20c26d78087843eda364bcff1926b2a5ea091f34de5",
+      "bytes": 219
+    },
+    {
+      "path": "frames/splash-01.png",
+      "sha256": "4c511ffeb1fefeca53eede1cd7149062c886c3d90332ee7a53761bf9274e8b7f",
+      "bytes": 321
+    },
+    {
+      "path": "frames/splash-02.png",
+      "sha256": "a758b19fc2416da26259cba862411e311e19a9629119b9061f47a36d2c62b850",
+      "bytes": 392
+    },
+    {
+      "path": "frames/splash-03.png",
+      "sha256": "3f629671e59ca232f0d0946217fd2716fca04c1e388bd56d5681b89ec8da5093",
+      "bytes": 369
+    },
+    {
+      "path": "frames/splash-04.png",
+      "sha256": "719df8a2f09005e5ba94564dd44eb0b92e53032cb7617539e309a97a64f45522",
+      "bytes": 313
+    },
+    {
+      "path": "frames/splash-05.png",
+      "sha256": "74bb9422613c8184f96da49896a870aa1b0ef4ee5700f367efa7de6e5c1c8f90",
+      "bytes": 271
+    },
+    {
+      "path": "frames/splash-06.png",
+      "sha256": "93feed374f8e01de8c29c5ab2f451428c09a27eaede58a604d46e78b10ca91bb",
+      "bytes": 232
+    },
+    {
+      "path": "frames/bite_flash-00.png",
+      "sha256": "12cb2ec95082cd700474fefbb8a36d7b6a65bcf07bee6ee8ac25a954f18027ec",
+      "bytes": 188
+    },
+    {
+      "path": "frames/bite_flash-01.png",
+      "sha256": "177a9d785326add07b76628b7afc23101f75997c1d8db4925000ac395a3aac56",
+      "bytes": 206
+    },
+    {
+      "path": "frames/bite_flash-02.png",
+      "sha256": "e22cd3e8feb3d7e625d5e7df59273e59a18ea8cb9d5adaca9c5cce4d99ca9fe3",
+      "bytes": 153
+    },
+    {
+      "path": "frames/bite_flash-03.png",
+      "sha256": "d71b8d057a564dccdb0cfc5005764531411799c1e4624de81c26b10f7066feb8",
+      "bytes": 126
+    },
+    {
+      "path": "frames/bite_flash-04.png",
+      "sha256": "8078e0d24f7093ae07765f60360c138d6c48d28007e76e86192182f0ad3864fb",
+      "bytes": 125
+    },
+    {
+      "path": "frames/catch_gold-00.png",
+      "sha256": "11d1e28305f6b7aa9bf331035f90506c805c13980b1f7b77671ce72064c68b72",
+      "bytes": 221
+    },
+    {
+      "path": "frames/catch_gold-01.png",
+      "sha256": "20335a775fd59f194251d70fc2b3890667479dad9c17e5c315bf0c5c837b6e37",
+      "bytes": 320
+    },
+    {
+      "path": "frames/catch_gold-02.png",
+      "sha256": "4fb8856af612322ababb54e7291e04c6554d922cbd4292025af0e3587574428e",
+      "bytes": 416
+    },
+    {
+      "path": "frames/catch_gold-03.png",
+      "sha256": "f6ff9c822e5e81e453ecfb58c3112f9babf273fa148f91b0d86713a65ff18cb0",
+      "bytes": 431
+    },
+    {
+      "path": "frames/catch_gold-04.png",
+      "sha256": "9a949bb16ae63bf751446d60aa46517fbd5ac6106c5af4e150073151ac289128",
+      "bytes": 403
+    },
+    {
+      "path": "frames/catch_gold-05.png",
+      "sha256": "11fa5544a5976e7e81abf57c0b034979960c1e5b360f549ac44cdd60493001ee",
+      "bytes": 305
+    },
+    {
+      "path": "frames/catch_gold-06.png",
+      "sha256": "59d2e6ecac11245153b4f06ffa16be1c95708f5928be1d21c31e4bc62d038c66",
+      "bytes": 302
+    },
+    {
+      "path": "frames/catch_gold-07.png",
+      "sha256": "080bb81f11fd5e64e17d6090820db621d9cbfcf98ed41322082ed1cf513fc82c",
+      "bytes": 266
+    },
+    {
+      "path": "clips.json",
+      "sha256": "538da158079e9aeab4ee6b66cd66dfce7c29a6a13407cf6d6821c84550472da0",
+      "bytes": 3493
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "fx_build: frames cut at impactMs and sampled mid-frame; codeart_core.qa_pixels per frame against the spec palette (pixel route); slash head progress at each frame; forge_core.seam_report on loops; transparent margin; optional build_animation_clips and fx_verify.mjs runs",
+    "notProven": [
+      "Readability and impact at game scale and in motion: look at review/*.png and play the clips.",
+      "That the effect suits the move it accompanies; the checks prove timing and palette only."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      },
+      {
+        "id": "margins",
+        "status": "pass",
+        "value": 0,
+        "threshold": 1
+      },
+      {
+        "id": "timing",
+        "status": "pass",
+        "value": {
+          "splash": 380,
+          "bite_flash": 300,
+          "catch_gold": 450
+        },
+        "threshold": {
+          "splash": 380,
+          "bite_flash": 300,
+          "catch_gold": 450
+        }
+      },
+      {
+        "id": "build_clips",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "runtime_verify",
+        "status": "skipped",
+        "value": null,
+        "threshold": "pass"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../specs/fishing_fx.fx.json",
+        "sha256": "f8e27d833c0ed16606ec4b6f8a63ce8aa8e8e03c69d28505edd601348a567e15",
+        "bytes": 1430
+      }
+    ],
+    "outputs": [
+      {
+        "path": "frames/splash-00.png",
+        "sha256": "94df12222d44ec61082ef20c26d78087843eda364bcff1926b2a5ea091f34de5",
+        "bytes": 219
+      },
+      {
+        "path": "frames/splash-01.png",
+        "sha256": "4c511ffeb1fefeca53eede1cd7149062c886c3d90332ee7a53761bf9274e8b7f",
+        "bytes": 321
+      },
+      {
+        "path": "frames/splash-02.png",
+        "sha256": "a758b19fc2416da26259cba862411e311e19a9629119b9061f47a36d2c62b850",
+        "bytes": 392
+      },
+      {
+        "path": "frames/splash-03.png",
+        "sha256": "3f629671e59ca232f0d0946217fd2716fca04c1e388bd56d5681b89ec8da5093",
+        "bytes": 369
+      },
+      {
+        "path": "frames/splash-04.png",
+        "sha256": "719df8a2f09005e5ba94564dd44eb0b92e53032cb7617539e309a97a64f45522",
+        "bytes": 313
+      },
+      {
+        "path": "frames/splash-05.png",
+        "sha256": "74bb9422613c8184f96da49896a870aa1b0ef4ee5700f367efa7de6e5c1c8f90",
+        "bytes": 271
+      },
+      {
+        "path": "frames/splash-06.png",
+        "sha256": "93feed374f8e01de8c29c5ab2f451428c09a27eaede58a604d46e78b10ca91bb",
+        "bytes": 232
+      },
+      {
+        "path": "frames/bite_flash-00.png",
+        "sha256": "12cb2ec95082cd700474fefbb8a36d7b6a65bcf07bee6ee8ac25a954f18027ec",
+        "bytes": 188
+      },
+      {
+        "path": "frames/bite_flash-01.png",
+        "sha256": "177a9d785326add07b76628b7afc23101f75997c1d8db4925000ac395a3aac56",
+        "bytes": 206
+      },
+      {
+        "path": "frames/bite_flash-02.png",
+        "sha256": "e22cd3e8feb3d7e625d5e7df59273e59a18ea8cb9d5adaca9c5cce4d99ca9fe3",
+        "bytes": 153
+      },
+      {
+        "path": "frames/bite_flash-03.png",
+        "sha256": "d71b8d057a564dccdb0cfc5005764531411799c1e4624de81c26b10f7066feb8",
+        "bytes": 126
+      },
+      {
+        "path": "frames/bite_flash-04.png",
+        "sha256": "8078e0d24f7093ae07765f60360c138d6c48d28007e76e86192182f0ad3864fb",
+        "bytes": 125
+      },
+      {
+        "path": "frames/catch_gold-00.png",
+        "sha256": "11d1e28305f6b7aa9bf331035f90506c805c13980b1f7b77671ce72064c68b72",
+        "bytes": 221
+      },
+      {
+        "path": "frames/catch_gold-01.png",
+        "sha256": "20335a775fd59f194251d70fc2b3890667479dad9c17e5c315bf0c5c837b6e37",
+        "bytes": 320
+      },
+      {
+        "path": "frames/catch_gold-02.png",
+        "sha256": "4fb8856af612322ababb54e7291e04c6554d922cbd4292025af0e3587574428e",
+        "bytes": 416
+      },
+      {
+        "path": "frames/catch_gold-03.png",
+        "sha256": "f6ff9c822e5e81e453ecfb58c3112f9babf273fa148f91b0d86713a65ff18cb0",
+        "bytes": 431
+      },
+      {
+        "path": "frames/catch_gold-04.png",
+        "sha256": "9a949bb16ae63bf751446d60aa46517fbd5ac6106c5af4e150073151ac289128",
+        "bytes": 403
+      },
+      {
+        "path": "frames/catch_gold-05.png",
+        "sha256": "11fa5544a5976e7e81abf57c0b034979960c1e5b360f549ac44cdd60493001ee",
+        "bytes": 305
+      },
+      {
+        "path": "frames/catch_gold-06.png",
+        "sha256": "59d2e6ecac11245153b4f06ffa16be1c95708f5928be1d21c31e4bc62d038c66",
+        "bytes": 302
+      },
+      {
+        "path": "frames/catch_gold-07.png",
+        "sha256": "080bb81f11fd5e64e17d6090820db621d9cbfcf98ed41322082ed1cf513fc82c",
+        "bytes": 266
+      },
+      {
+        "path": "clips.json",
+        "sha256": "538da158079e9aeab4ee6b66cd66dfce7c29a6a13407cf6d6821c84550472da0",
+        "bytes": 3493
+      }
+    ],
+    "tool": {
+      "name": "codeart2d/fx_build.py",
+      "version": "1.2.1"
+    }
+  },
+  "route": "pixel",
+  "spec": {
+    "path": "../../specs/fishing_fx.fx.json",
+    "sha256": "f8e27d833c0ed16606ec4b6f8a63ce8aa8e8e03c69d28505edd601348a567e15",
+    "bytes": 1430
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "angler",
+  "canvas": [32, 32],
+  "anchor_px": [16, 30],
+  "palette": {
+    "k": "#161926",
+    "h": "#f2cf7e",
+    "H": "#c99b44",
+    "s": "#f7cba4",
+    "t": "#3b82d6",
+    "T": "#235394",
+    "b": "#8c5a2b",
+    "B": "#593518",
+    "r": "#e3394a",
+    "w": "#f7f9fc"
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "poses": {
+    "angler_idle": [
+      "............hhhh................",
+      "..........hhhhhhhh..............",
+      "........hhHHHHHHHHhh............",
+      "...........ssssss...............",
+      "...........sskssk...............",
+      "...........ssssss...............",
+      "..........tttttttt..............",
+      ".........tTTttttTTt.............",
+      ".........tTTttttTTt.............",
+      "....bbbbbbbbbbbbbbbbbbbbbb......",
+      ".....bBBBBbbbbbbbbbbBBBBb.......",
+      "......bBBBBBBBBBBBBBBBBb........",
+      ".......bbbbbbbbbbbbbbbb........."
+    ],
+    "angler_pull": [
+      "...........hhhh.................",
+      ".........hhhhhhhh...............",
+      ".......hhHHHHHHHHhh.............",
+      "..........ssssss................",
+      "..........sskssk................",
+      "..........ssssss................",
+      ".........tttttttt...............",
+      "........tTTttttTTt..............",
+      "........tTTttttTTt..............",
+      "....bbbbbbbbbbbbbbbbbbbbbb......",
+      ".....bBBBBbbbbbbbbbbBBBBb.......",
+      "......bBBBBBBBBBBBBBBBBb........",
+      ".......bbbbbbbbbbbbbbbb........."
+    ],
+    "bobber": [
+      "..............rr................",
+      ".............rrrr...............",
+      ".............rrrr...............",
+      ".............wwww...............",
+      ".............wwww...............",
+      "..............ww................"
+    ]
+  },
+  "layers": [
+    {"name": "body", "z": 0, "origin": [0, 0], "rows": ["................................"]}
+  ],
+  "frames": [
+    {"name": "angler_idle", "layers": {"body": {"rows": "angler_idle", "dy": 16}}},
+    {"name": "angler_pull", "layers": {"body": {"rows": "angler_pull", "dy": 16}}},
+    {"name": "bobber", "layers": {"body": {"rows": "bobber", "dy": 13}}}
+  ]
+}

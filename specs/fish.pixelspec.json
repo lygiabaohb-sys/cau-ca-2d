@@ -1,0 +1,177 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "fish_cast",
+  "canvas": [32, 24],
+  "anchor_px": [16, 12],
+  "palette": {
+    "k": "#161926",
+    "w": "#f7f9fc",
+    "g": "#5aa854",
+    "G": "#95db6b",
+    "d": "#2f6b36",
+    "y": "#ffd94a",
+    "Y": "#e09a1d",
+    "o": "#f57c2c",
+    "O": "#c24c15",
+    "r": "#e3394a",
+    "R": "#961c2e",
+    "b": "#3b82d6",
+    "B": "#204c8c",
+    "c": "#7ce8ff",
+    "s": "#8c9bb0",
+    "S": "#546278",
+    "m": "#8c5a2b",
+    "M": "#593518",
+    "p": "#c084fc",
+    "P": "#7e22ce",
+    "v": "#22d3ee"
+  },
+  "outline": {"mode": "solid", "color": "k"},
+  "poses": {
+    "perch": [
+      "..........GGGGGG................",
+      ".......GGGggggggGG..............",
+      ".....GGggddggddgggG....G........",
+      "....GggggddggddggggG..GgG.......",
+      "...GggkgggggggggggggGGggG.......",
+      "...GggggggggggggggggggggG.......",
+      "....GggggggggggggggG..GgG.......",
+      ".....GGggggggggggGG....G........",
+      "........GGGGGGGG................"
+    ],
+    "carp": [
+      "..........yyyyyy................",
+      ".......yyyYYYYYyyy..............",
+      ".....yyYYyyyyyyyyyy....yy.......",
+      "....yYYykyyyyyyyyyyy..yYYy......",
+      "...yYYYYyyyyyyyyyyyyyyYYYyy.....",
+      "...yYYYYyyyyyyyyyyyyyyYYYyy.....",
+      "....yYYyyyyyyyyyyyyy..yYYy......",
+      ".....yyYYYYYYYYYYyy....yy.......",
+      "........yyyyyyyy................"
+    ],
+    "clownfish": [
+      "..........oooooo................",
+      ".......ooowwooowwo..............",
+      ".....ooowwoooowwooo....oo.......",
+      "....oookwwoooowwoooo..oOOo......",
+      "...oooowwwoooowwooooooOOOoo.....",
+      "....oooowwoooowwoooo..oOOo......",
+      ".....ooowwooowwoooo....oo.......",
+      "........oooooooo................"
+    ],
+    "puffer": [
+      ".........y..y..y................",
+      ".......yyyyyyyyyyy..............",
+      ".....yyyyyyyyyyyyyy.............",
+      "....yyykyyyyyyyyyyyy..y.........",
+      "...yyyyywwwwwwwwyyyyyyY.........",
+      "...yyyywwwwwwwwwwyyyyyY.........",
+      "....yyywwwwwwwwwwyyy..y.........",
+      ".....yyyywwwwwwyyyy.............",
+      ".......y..y..y..y..............."
+    ],
+    "tuna": [
+      "...........BBBB.................",
+      ".......BBBBbbbbBBBB.............",
+      ".....BBbbbbbbbbbbbbBB....BB.....",
+      "....Bbbkbbbbbbbbbbbbbb..BbbB....",
+      "...BbbbccccccccccccccccBBbbB....",
+      "...BbbbwwwwwwwwwwwwwwwwBBbbB....",
+      "....Bbbwwwwwwwwwwwwwww..BbbB....",
+      ".....BBbbbbbbbbbbbbBB....BB.....",
+      "...........BBBB................."
+    ],
+    "shark": [
+      "............SS..................",
+      "...........SssS.................",
+      ".......SSSSssssSSSS.............",
+      ".....SSssssssssssssSS....SS.....",
+      "....Ssskssssssssssssss..SssS....",
+      "...SssswwwwwwwwwwwwwwwwSSssS....",
+      "....Ssswkwkwkwwwwwwwwww.SssS....",
+      ".....SSwwwwwwwwwwwwSS....SS.....",
+      "........SSSSSSSSSS.............."
+    ],
+    "dragonfish": [
+      ".......r...yyyy...r.............",
+      ".....rrYYYYyyyyYYYYrr...........",
+      "....rYYyyyyyyyyyyyyYYr...rr.....",
+      "...rYykYYYYyyyyYYYYyyy..rYYr....",
+      "..rYYYYyyyyYYYYyyyyyyyyyYYYYr...",
+      "..rYYYYyyyyYYYYyyyyyyyyyYYYYr...",
+      "...rYYYyyyyyyyyyyyyyyy..rYYr....",
+      ".....rrYYYYyyyyYYYYrr....rr.....",
+      ".......r...yyyy...r............."
+    ],
+    "chest": [
+      "......mmmmmmmmmmmm..............",
+      ".....mMMmmmmmmmmMMm.............",
+      ".....myyyyyyyyyyyym.............",
+      ".....mMMmmyyyymmMMm.............",
+      ".....mMMmmykymmmMMm.............",
+      ".....mMMmmyyyymmMMm.............",
+      ".....mMMMMMMMMMMMMm.............",
+      "......mmmmmmmmmmmm.............."
+    ],
+    "marlin": [
+      "..............BBBBB.............",
+      "............BBbbbbbB............",
+      "..........BBbbbbbbbbbB....B.....",
+      "..ccccccccbbkbbbbbbbbbB..BbB....",
+      ".....ccccBbbbccccccccccBBbbB....",
+      "........BBbbbwwwwwwwwwwBBbbB....",
+      "..........BBwwwwwwwwBB...BbB....",
+      "............BBBBBBBB......B....."
+    ],
+    "octopus": [
+      "..........pppppp................",
+      "........ppPPPPPPpp..............",
+      ".......pPPppppppPPp.............",
+      "......pPPpkppppkpPPp............",
+      "......pPPppppppppPPp............",
+      ".......ppPPPPPPPPpp.............",
+      ".....pp..pP..pP..pP..pp.........",
+      "....pP..pP...pP...pP..pP........",
+      "...pP...pp...pp...pp...pP......."
+    ],
+    "whale": [
+      ".............BBBB...............",
+      "........BBBBBbbbbBBBB...........",
+      ".....BBBbbbbbbbbbbbbbBBB...BB...",
+      "...BBbbwwkbbbbbbbbbbbbbbB.BbbB..",
+      "..BbbbbbbbbbbbbbbbbbbbbbbBBbbB..",
+      "..BbbbbwwwwwwwwwwwwbbbbbbBBbbB..",
+      "...BBwwwwwwwwwwwwwwwwBB...BbbB..",
+      ".....BBBBwwwwwwwwBBBB......BB...",
+      ".........BBBBBBBB..............."
+    ],
+    "leviathan": [
+      "......v...PPPPPP...v............",
+      "....vvPPppvvvvvvppPPvv..........",
+      "...vPPppvPPPPPPPPvppPPv...vv....",
+      "..vPpykPvPppvvvvppPvPPpv.vPPv...",
+      ".vPPPPPpvPppppppppPvPPPPvPPPPv..",
+      "..vPPppvvPPPPPPPPPPvvppPvvPPv...",
+      "...vvPPppvvvvvvvvvvppPPvv.vv....",
+      ".....vvPPPPPPPPPPPPPPvv........."
+    ]
+  },
+  "layers": [
+    {"name": "fish", "z": 0, "origin": [0, 0], "rows": ["................................"]}
+  ],
+  "frames": [
+    {"name": "perch", "layers": {"fish": {"rows": "perch", "dy": 7}}},
+    {"name": "carp", "layers": {"fish": {"rows": "carp", "dy": 7}}},
+    {"name": "clownfish", "layers": {"fish": {"rows": "clownfish", "dy": 8}}},
+    {"name": "puffer", "layers": {"fish": {"rows": "puffer", "dy": 7}}},
+    {"name": "tuna", "layers": {"fish": {"rows": "tuna", "dy": 7}}},
+    {"name": "shark", "layers": {"fish": {"rows": "shark", "dy": 7}}},
+    {"name": "dragonfish", "layers": {"fish": {"rows": "dragonfish", "dy": 7}}},
+    {"name": "chest", "layers": {"fish": {"rows": "chest", "dy": 8}}},
+    {"name": "marlin", "layers": {"fish": {"rows": "marlin", "dy": 8}}},
+    {"name": "octopus", "layers": {"fish": {"rows": "octopus", "dy": 7}}},
+    {"name": "whale", "layers": {"fish": {"rows": "whale", "dy": 7}}},
+    {"name": "leviathan", "layers": {"fish": {"rows": "leviathan", "dy": 8}}}
+  ]
+}

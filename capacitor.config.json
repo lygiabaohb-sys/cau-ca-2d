@@ -1,0 +1,11 @@
+{
+  "appId": "com.lygiabaohb.cauca2d",
+  "appName": "Cần Thủ Miền Quê",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#071320",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

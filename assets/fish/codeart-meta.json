@@ -1,0 +1,514 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "835ab14459d296ba87af99611b53d8f6058982fa53fa6700c2a5253d8c489ed0",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#161926",
+      "w": "#f7f9fc",
+      "g": "#5aa854",
+      "G": "#95db6b",
+      "d": "#2f6b36",
+      "y": "#ffd94a",
+      "Y": "#e09a1d",
+      "o": "#f57c2c",
+      "O": "#c24c15",
+      "r": "#e3394a",
+      "R": "#961c2e",
+      "b": "#3b82d6",
+      "B": "#204c8c",
+      "c": "#7ce8ff",
+      "s": "#8c9bb0",
+      "S": "#546278",
+      "m": "#8c5a2b",
+      "M": "#593518",
+      "p": "#c084fc",
+      "P": "#7e22ce",
+      "v": "#22d3ee"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/perch.png",
+      "sha256": "4292a2fc2a3c690f37325c596b5ef18a947ae4890a915b799fa014bdc6d26060",
+      "bytes": 288
+    },
+    {
+      "path": "base/frames/carp.png",
+      "sha256": "d44d9019fe8be958203e15ea0adc45cb67afce9d769358e4e728987012449460",
+      "bytes": 243
+    },
+    {
+      "path": "base/frames/clownfish.png",
+      "sha256": "ade245633fe50baa684cdcfcfcf0ac89db65d3c244add95907dbb62dca67269b",
+      "bytes": 268
+    },
+    {
+      "path": "base/frames/puffer.png",
+      "sha256": "11038af110c899142259232b5f8b21b1cfcc61bce9320e3c1f2d96d3b609f036",
+      "bytes": 242
+    },
+    {
+      "path": "base/frames/tuna.png",
+      "sha256": "0c992f22330362f7925bb6413c21f4e8826dee376d1f97b458ffa0c3eb9ed238",
+      "bytes": 258
+    },
+    {
+      "path": "base/frames/shark.png",
+      "sha256": "4d00fe4c941b79918b6834a5f1856152451f7502b31b28149b71624594e2dc75",
+      "bytes": 290
+    },
+    {
+      "path": "base/frames/dragonfish.png",
+      "sha256": "233990195dec0e9b0cdb08ce09c60fc03617c04e05dcc4af78eb608c0fd851a2",
+      "bytes": 299
+    },
+    {
+      "path": "base/frames/chest.png",
+      "sha256": "78ab1e9adba126d76d4055fa65553edab7940d10d334e1160a00d01fd1225082",
+      "bytes": 227
+    },
+    {
+      "path": "base/frames/marlin.png",
+      "sha256": "aea26b1f8e61e4dda195bea6fbb02f7ca0d140e528f33faa3b2fbc3558602604",
+      "bytes": 293
+    },
+    {
+      "path": "base/frames/octopus.png",
+      "sha256": "8f4ffa6966829855b4fd2c61a654fb58771ef031dba3d6f3c0984691c32cb0c3",
+      "bytes": 263
+    },
+    {
+      "path": "base/frames/whale.png",
+      "sha256": "6b5a468578e57e50635ea0e759149e7651feed6ebd9bb29779db239e8dfebdb5",
+      "bytes": 304
+    },
+    {
+      "path": "base/frames/leviathan.png",
+      "sha256": "64498e534bbe3b5b8c368caacc082dd236c350a11f69a67c1f4dc0ab56dbfbfc",
+      "bytes": 333
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "82e438adafddf706623fa6c000a83a2d04222d93e5a77235802487be142c4640",
+      "bytes": 3151
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 6,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../specs/fish.pixelspec.json",
+        "sha256": "835ab14459d296ba87af99611b53d8f6058982fa53fa6700c2a5253d8c489ed0",
+        "bytes": 6260
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/perch.png",
+        "sha256": "4292a2fc2a3c690f37325c596b5ef18a947ae4890a915b799fa014bdc6d26060",
+        "bytes": 288
+      },
+      {
+        "path": "base/frames/carp.png",
+        "sha256": "d44d9019fe8be958203e15ea0adc45cb67afce9d769358e4e728987012449460",
+        "bytes": 243
+      },
+      {
+        "path": "base/frames/clownfish.png",
+        "sha256": "ade245633fe50baa684cdcfcfcf0ac89db65d3c244add95907dbb62dca67269b",
+        "bytes": 268
+      },
+      {
+        "path": "base/frames/puffer.png",
+        "sha256": "11038af110c899142259232b5f8b21b1cfcc61bce9320e3c1f2d96d3b609f036",
+        "bytes": 242
+      },
+      {
+        "path": "base/frames/tuna.png",
+        "sha256": "0c992f22330362f7925bb6413c21f4e8826dee376d1f97b458ffa0c3eb9ed238",
+        "bytes": 258
+      },
+      {
+        "path": "base/frames/shark.png",
+        "sha256": "4d00fe4c941b79918b6834a5f1856152451f7502b31b28149b71624594e2dc75",
+        "bytes": 290
+      },
+      {
+        "path": "base/frames/dragonfish.png",
+        "sha256": "233990195dec0e9b0cdb08ce09c60fc03617c04e05dcc4af78eb608c0fd851a2",
+        "bytes": 299
+      },
+      {
+        "path": "base/frames/chest.png",
+        "sha256": "78ab1e9adba126d76d4055fa65553edab7940d10d334e1160a00d01fd1225082",
+        "bytes": 227
+      },
+      {
+        "path": "base/frames/marlin.png",
+        "sha256": "aea26b1f8e61e4dda195bea6fbb02f7ca0d140e528f33faa3b2fbc3558602604",
+        "bytes": 293
+      },
+      {
+        "path": "base/frames/octopus.png",
+        "sha256": "8f4ffa6966829855b4fd2c61a654fb58771ef031dba3d6f3c0984691c32cb0c3",
+        "bytes": 263
+      },
+      {
+        "path": "base/frames/whale.png",
+        "sha256": "6b5a468578e57e50635ea0e759149e7651feed6ebd9bb29779db239e8dfebdb5",
+        "bytes": 304
+      },
+      {
+        "path": "base/frames/leviathan.png",
+        "sha256": "64498e534bbe3b5b8c368caacc082dd236c350a11f69a67c1f4dc0ab56dbfbfc",
+        "bytes": 333
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "1.2.1"
+    },
+    "frames": [
+      {
+        "file": "base/frames/perch.png",
+        "variant": "base",
+        "frame": "perch",
+        "visible": 187,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 23,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          26,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/carp.png",
+        "variant": "base",
+        "frame": "carp",
+        "visible": 197,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 19,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          28,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/clownfish.png",
+        "variant": "base",
+        "frame": "clownfish",
+        "visible": 171,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 18,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          7,
+          28,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/puffer.png",
+        "variant": "base",
+        "frame": "puffer",
+        "visible": 166,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 21,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          24,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/tuna.png",
+        "variant": "base",
+        "frame": "tuna",
+        "visible": 206,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 13,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          29,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/shark.png",
+        "variant": "base",
+        "frame": "shark",
+        "visible": 188,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 22,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          29,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/dragonfish.png",
+        "variant": "base",
+        "frame": "dragonfish",
+        "visible": 225,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 30,
+        "l_corners": 1,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          6,
+          30,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/chest.png",
+        "variant": "base",
+        "frame": "chest",
+        "visible": 148,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 5,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          4,
+          7,
+          20,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/marlin.png",
+        "variant": "base",
+        "frame": "marlin",
+        "visible": 174,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 17,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          7,
+          29,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/octopus.png",
+        "variant": "base",
+        "frame": "octopus",
+        "visible": 161,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 27,
+        "l_corners": 6,
+        "outline_gaps": 0,
+        "bbox": [
+          2,
+          6,
+          26,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/whale.png",
+        "variant": "base",
+        "frame": "whale",
+        "visible": 232,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 10,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          1,
+          6,
+          31,
+          17
+        ]
+      },
+      {
+        "file": "base/frames/leviathan.png",
+        "variant": "base",
+        "frame": "leviathan",
+        "visible": 232,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 37,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          0,
+          7,
+          31,
+          17
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "fish_cast",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      24
+    ],
+    "anchor_px": [
+      16,
+      12
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "name": "perch",
+        "file": "frames/perch.png"
+      },
+      {
+        "index": 1,
+        "name": "carp",
+        "file": "frames/carp.png"
+      },
+      {
+        "index": 2,
+        "name": "clownfish",
+        "file": "frames/clownfish.png"
+      },
+      {
+        "index": 3,
+        "name": "puffer",
+        "file": "frames/puffer.png"
+      },
+      {
+        "index": 4,
+        "name": "tuna",
+        "file": "frames/tuna.png"
+      },
+      {
+        "index": 5,
+        "name": "shark",
+        "file": "frames/shark.png"
+      },
+      {
+        "index": 6,
+        "name": "dragonfish",
+        "file": "frames/dragonfish.png"
+      },
+      {
+        "index": 7,
+        "name": "chest",
+        "file": "frames/chest.png"
+      },
+      {
+        "index": 8,
+        "name": "marlin",
+        "file": "frames/marlin.png"
+      },
+      {
+        "index": 9,
+        "name": "octopus",
+        "file": "frames/octopus.png"
+      },
+      {
+        "index": 10,
+        "name": "whale",
+        "file": "frames/whale.png"
+      },
+      {
+        "index": 11,
+        "name": "leviathan",
+        "file": "frames/leviathan.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

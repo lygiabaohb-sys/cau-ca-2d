@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2239" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <title>Cần Thủ Miền Quê — Mobile Pixel Fishing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="phone-shell">
+    <!-- Full-bleed Game Canvas -->
+    <canvas id="fishing-canvas" width="430" height="860"></canvas>
+
+    <!-- Top Floating HUD -->
+    <header id="hud-top">
+      <div class="hud-row">
+        <button id="btn-spot-pill" class="glass-pill spot-pill" aria-label="Đổi địa điểm câu">
+          <span class="pill-ico" id="spot-ico"></span>
+          <div class="spot-txt">
+            <span class="spot-name" id="spot-label">Hồ Làng Quê</span>
+            <span class="spot-sub" id="spot-bonus">Cá hiếm x1.0</span>
+          </div>
+        </button>
+
+        <div class="hud-right">
+          <div class="glass-pill coin-pill">
+            <span class="pill-ico" id="coin-ico"></span>
+            <b id="gold-val">100</b>
+          </div>
+          <button id="btn-sound" class="icon-circle-btn" aria-label="Bật/Tắt âm thanh"></button>
+        </div>
+      </div>
+
+      <div class="hud-subrow">
+        <div class="mini-chip">
+          <span class="mini-ico" id="rod-ico"></span>
+          <span id="rod-val">Cần Tre</span>
+        </div>
+        <div class="mini-chip">
+          <span class="mini-ico" id="bait-ico"></span>
+          <span id="bait-val">Giun (∞)</span>
+        </div>
+        <div class="mini-chip weather-chip" id="weather-chip">
+          <span class="mini-ico" id="weather-ico"></span>
+          <span id="weather-val">Nắng đẹp</span>
+        </div>
+        <div class="mini-chip streak-chip">
+          <span class="mini-ico" id="streak-ico"></span>
+          <span><b id="streak-val">0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Status Toast (Bite / Escape / Info) -->
+    <div id="status-pill" class="hidden"></div>
+
+    <!-- Compact Dismissible Catch Notification -->
+    <div id="catch-overlay" class="hidden">
+      <div class="catch-modal">
+        <button id="catch-close-btn" class="catch-close-btn" aria-label="Đóng thông báo"></button>
+        <div class="catch-sprite-wrap">
+          <img id="catch-img" src="" alt="" />
+        </div>
+        <div class="catch-details">
+          <div class="catch-top-line">
+            <span id="catch-rarity" class="rarity-pill">Huyền Thoại</span>
+            <span id="catch-record" class="record-badge hidden">KỶ LỤC!</span>
+          </div>
+          <h3 id="catch-name">Cá Rồng Hoàng Kim</h3>
+          <div id="catch-meta" class="catch-meta">8.4 kg • +750 Xu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Thumb Controls Zone -->
+    <section id="touch-controls">
+      <div class="steer-pad">
+        <button id="btn-left" class="steer-btn" aria-label="Chèo trái"></button>
+        <button id="btn-right" class="steer-btn" aria-label="Chèo phải"></button>
+      </div>
+
+      <div class="action-center">
+        <button id="btn-main-action" class="main-cast-btn" aria-label="Ném cần hoặc kéo cá">
+          <svg class="charge-ring" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+            <circle id="charge-ring-fg" class="ring-fg" cx="50" cy="50" r="45"></circle>
+          </svg>
+          <span class="main-ico" id="main-action-ico"></span>
+          <span class="main-lbl" id="main-action-lbl">NÉM CẦN</span>
+        </button>
+      </div>
+
+      <div class="quick-pad">
+        <button id="btn-cycle-bait" class="quick-btn" aria-label="Đổi mồi nhanh">
+          <span class="q-ico" id="quick-bait-ico"></span>
+          <span class="q-lbl">Mồi</span>
+          <span id="quick-bait-badge" class="q-badge">∞</span>
+        </button>
+        <button id="btn-cancel" class="quick-btn" aria-label="Thu dây nhanh">
+          <span class="q-ico" id="quick-reel-ico"></span>
+          <span class="q-lbl">Thu dây</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom App Navigation Dock -->
+    <nav id="bottom-dock">
+      <button id="btn-basket" class="dock-btn">
+        <span class="dock-ico" id="dock-basket-ico"></span>
+        <span class="dock-lbl">Giỏ cá</span>
+        <span id="basket-badge" class="dock-badge hidden">0</span>
+      </button>
+      <button id="btn-shop" class="dock-btn">
+        <span class="dock-ico" id="dock-shop-ico"></span>
+        <span class="dock-lbl">Cửa hàng</span>
+      </button>
+      <button id="btn-dex" class="dock-btn">
+        <span class="dock-ico" id="dock-dex-ico"></span>
+        <span class="dock-lbl">Sổ tay</span>
+        <span id="dex-badge" class="dock-sub">0/12</span>
+      </button>
+      <button id="btn-spots" class="dock-btn">
+        <span class="dock-ico" id="dock-map-ico"></span>
+        <span class="dock-lbl">Bản đồ</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Sheet Drawer Modal -->
+    <div id="sheet-backdrop" class="hidden">
+      <div id="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div class="sheet-title-wrap">
+            <span id="sheet-ico" class="sheet-ico"></span>
+            <h2 id="sheet-title">Cửa hàng</h2>
+          </div>
+          <button id="sheet-close" class="sheet-close-btn" aria-label="Đóng"></button>
+        </div>
+        <div id="sheet-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

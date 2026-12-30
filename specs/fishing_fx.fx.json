@@ -1,0 +1,49 @@
+{
+  "schema": "codeart2d.fx.v1",
+  "canvas": [64, 64],
+  "origin": [32, 32],
+  "palette": {
+    "white": "#ffffff",
+    "ice": "#b3f4ff",
+    "aqua": "#4bc8ff",
+    "deep": "#206bc4",
+    "gold": "#ffd94a",
+    "amber": "#f5962c",
+    "red": "#e3394a"
+  },
+  "routes": ["pixel"],
+  "effects": [
+    {
+      "id": "splash",
+      "durationMs": 380,
+      "impactMs": 0,
+      "seed": 41,
+      "ramps": {"water": ["white", "ice", "aqua", "deep"]},
+      "primitives": [
+        {"type": "ring", "ramp": "water", "radius": [4, 18], "width": [3, 1], "lifeMs": 320},
+        {"type": "sparks", "ramp": "water", "count": 12, "angle": -90, "spread": 140, "speed": 62, "lifeMs": 320, "length": 4, "gravity": 110}
+      ]
+    },
+    {
+      "id": "bite_flash",
+      "durationMs": 300,
+      "impactMs": 0,
+      "seed": 43,
+      "ramps": {"alert": ["white", "gold", "red"]},
+      "primitives": [
+        {"type": "flash", "ramp": "alert", "radius": 5, "rays": 6, "rayLength": 13, "lifeMs": 260}
+      ]
+    },
+    {
+      "id": "catch_gold",
+      "durationMs": 450,
+      "impactMs": 0,
+      "seed": 47,
+      "ramps": {"gold": ["white", "gold", "amber"]},
+      "primitives": [
+        {"type": "ring", "ramp": "gold", "radius": [4, 20], "width": [3, 1], "lifeMs": 380},
+        {"type": "sparks", "ramp": "gold", "count": 16, "angle": -90, "spread": 360, "speed": 72, "lifeMs": 400, "length": 4, "gravity": 50}
+      ]
+    }
+  ]
+}

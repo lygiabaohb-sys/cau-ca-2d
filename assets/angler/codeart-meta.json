@@ -1,0 +1,206 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "295f6f6e2e9a39ecf6b2edb1cd210f873f81c0c1bcf9ffcc45146d0c853bd567",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "k": "#161926",
+      "h": "#f2cf7e",
+      "H": "#c99b44",
+      "s": "#f7cba4",
+      "t": "#3b82d6",
+      "T": "#235394",
+      "b": "#8c5a2b",
+      "B": "#593518",
+      "r": "#e3394a",
+      "w": "#f7f9fc"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/frames/angler_idle.png",
+      "sha256": "9e2cb6e07d3b0d62e0d3972471187fbcf86c42b13bd524e19fa0aa61437051b8",
+      "bytes": 295
+    },
+    {
+      "path": "base/frames/angler_pull.png",
+      "sha256": "e238c0c72b96b8726385dad3a2a2f6dd92ed1303ec6d32f9ca54aacb52311ca6",
+      "bytes": 294
+    },
+    {
+      "path": "base/frames/bobber.png",
+      "sha256": "ad646901f89b678ff7ff81b1f93482a2fa6bb007b955c1eb5f50c13ce1e27790",
+      "bytes": 169
+    },
+    {
+      "path": "preview-x4.png",
+      "sha256": "743555b5e4e5c3af4239d56ab3ac89f92a2f2a655c16e7d2b097ba9161346587",
+      "bytes": 773
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "pass",
+        "value": 4,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../specs/angler.pixelspec.json",
+        "sha256": "295f6f6e2e9a39ecf6b2edb1cd210f873f81c0c1bcf9ffcc45146d0c853bd567",
+        "bytes": 2182
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/angler_idle.png",
+        "sha256": "9e2cb6e07d3b0d62e0d3972471187fbcf86c42b13bd524e19fa0aa61437051b8",
+        "bytes": 295
+      },
+      {
+        "path": "base/frames/angler_pull.png",
+        "sha256": "e238c0c72b96b8726385dad3a2a2f6dd92ed1303ec6d32f9ca54aacb52311ca6",
+        "bytes": 294
+      },
+      {
+        "path": "base/frames/bobber.png",
+        "sha256": "ad646901f89b678ff7ff81b1f93482a2fa6bb007b955c1eb5f50c13ce1e27790",
+        "bytes": 169
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "1.2.1"
+    },
+    "frames": [
+      {
+        "file": "base/frames/angler_idle.png",
+        "variant": "base",
+        "frame": "angler_idle",
+        "visible": 210,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 15,
+        "l_corners": 4,
+        "outline_gaps": 0,
+        "bbox": [
+          3,
+          15,
+          27,
+          30
+        ]
+      },
+      {
+        "file": "base/frames/angler_pull.png",
+        "variant": "base",
+        "frame": "angler_pull",
+        "visible": 210,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 15,
+        "l_corners": 4,
+        "outline_gaps": 0,
+        "bbox": [
+          3,
+          15,
+          27,
+          30
+        ]
+      },
+      {
+        "file": "base/frames/bobber.png",
+        "variant": "base",
+        "frame": "bobber",
+        "visible": 36,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 4,
+        "l_corners": 0,
+        "outline_gaps": 0,
+        "bbox": [
+          12,
+          12,
+          18,
+          20
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "angler",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": [
+      16,
+      30
+    ],
+    "outline": "solid",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "name": "angler_idle",
+        "file": "frames/angler_idle.png"
+      },
+      {
+        "index": 1,
+        "name": "angler_pull",
+        "file": "frames/angler_pull.png"
+      },
+      {
+        "index": 2,
+        "name": "bobber",
+        "file": "frames/bobber.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x4.png",
+      "scale": 4,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}
