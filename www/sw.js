@@ -1,4 +1,4 @@
-const CACHE = 'cau-ca-2d-v4';
+const CACHE = 'cau-ca-2d-v5';
 const CORE = [
   './',
   './index.html',

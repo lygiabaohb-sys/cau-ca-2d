@@ -1858,7 +1858,7 @@
         const fillBase = (rod.fillRate + currentHat().fillBonus) * 0.54 * (isBoss ? 0.82 : 1.0);
         reel.progress = Math.min(100, reel.progress + fillBase * dt);
       } else {
-        const drainRate = Math.min(isBoss ? 48 : 42, 18 + effDiff * 3.8);
+        const drainRate = Math.min(isBoss ? 48 : 42, 18 + effDiff * 3.8) / 5;
         reel.progress = Math.max(0, reel.progress - drainRate * dt);
       }
       hook.y = Math.max(WATER_Y + 20, hook.y + (Math.random() - 0.52) * (isBoss ? 44 : 34) * dt);
