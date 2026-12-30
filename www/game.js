@@ -1192,7 +1192,7 @@
     ctx.stroke();
   }
 
-  // --- Custom Boat, Outfit, Hat & Accessory Renderer ---
+  // --- Upgraded Detailed Angler, Outfits, Hats & 4 Distinct Vessels ---
   function drawAnglerAndVessel(bobY, tilt) {
     const f = boat.facing;
     const outfit = currentOutfit();
@@ -1204,162 +1204,600 @@
     ctx.rotate(tilt);
     if (f === -1) ctx.scale(-1, 1);
 
-    // Water shadow
-    ctx.fillStyle = 'rgba(5, 18, 34, 0.35)';
+    // Water contact shadow + wake foam
+    ctx.fillStyle = 'rgba(5, 18, 34, 0.36)';
     ctx.beginPath();
-    ctx.ellipse(0, 10, 34 + vessel.id * 5, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 11, 36 + vessel.id * 6, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (vessel.id >= 1 && Math.abs(boat.vx) > 12) {
+      ctx.fillStyle = 'rgba(225, 245, 255, 0.65)';
+      for (let w = 0; w < 4; w++) {
+        ctx.beginPath();
+        ctx.arc(-36 - w * 7, 5 + Math.sin(clock * 14 + w) * 2, 3.5 - w * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // --- 1. Expressive Rounded 2D Character ---
+    const lean = phase === 'reeling' ? -4 : 0;
+    const bx = lean;
+
+    // Flowing Pirate Cape behind body (for Golden Pirate Outfit)
+    if (outfit.id === 3) {
+      const flap = Math.sin(clock * 6) * 4;
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath();
+      ctx.moveTo(bx - 6, -24);
+      ctx.quadraticCurveTo(bx - 20, -16 + flap, bx - 22, -6 + flap * 0.5);
+      ctx.lineTo(bx - 6, -8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ffd859';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Rounded Torso & Shoulders
+    ctx.fillStyle = outfit.color;
+    ctx.strokeStyle = '#182233';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(bx - 9, -25, 18, 18, [8, 8, 3, 3]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Outfit-specific craft details
+    if (outfit.id === 0) {
+      // Countryside blue shirt + brown overalls straps & pocket
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(bx - 6, -24, 3, 15);
+      ctx.fillRect(bx + 3, -24, 3, 15);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(bx - 6, -15, 12, 7);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(bx - 5, -14, 2, 2);
+      ctx.fillRect(bx + 3, -14, 2, 2);
+    } else if (outfit.id === 1) {
+      // Life Vest: padded orange ribs + reflective silver stripes + buckle
+      ctx.fillStyle = '#fb923c';
+      ctx.fillRect(bx - 7, -23, 6, 14);
+      ctx.fillRect(bx + 1, -23, 6, 14);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(bx - 8, -19, 16, 2.5);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(bx - 2, -14, 4, 3);
+    } else if (outfit.id === 2) {
+      // Navy Sailor Jacket + white collar + fluttering red neckerchief + gold buttons
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(bx - 8, -24);
+      ctx.lineTo(bx + 8, -24);
+      ctx.lineTo(bx, -17);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(bx, -19);
+      ctx.lineTo(bx + 7, -15);
+      ctx.lineTo(bx + 2, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffd859';
+      ctx.beginPath();
+      ctx.arc(bx - 3, -12, 1.4, 0, Math.PI * 2);
+      ctx.arc(bx + 3, -12, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Golden Pirate Captain Coat + epaulettes + gem belt
+      ctx.fillStyle = '#7f1d1d';
+      ctx.fillRect(bx - 7, -23, 14, 15);
+      ctx.fillStyle = '#ffd859';
+      ctx.fillRect(bx - 2, -23, 4, 15);
+      ctx.beginPath();
+      ctx.ellipse(bx - 9, -23, 4.5, 2.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(bx + 9, -23, 4.5, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(bx - 8, -12, 16, 3);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(bx - 2, -12, 4, 3);
+    }
+
+    // Neck + Rounded Head + Hair tuft + Rosy Cheek
+    ctx.fillStyle = '#f5c29b';
+    ctx.fillRect(bx - 2.5, -28, 5, 4);
+    ctx.beginPath();
+    ctx.arc(bx, -34, 8.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#182233';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Hair sideburn
+    ctx.fillStyle = '#3b2416';
+    ctx.beginPath();
+    ctx.arc(bx - 5.5, -35, 3.5, 0.8, 4.2);
     ctx.fill();
 
-    // 1. Angler character (pixel-style crisp rectangles with equipped outfit, hat & sunglasses!)
-    const lean = phase === 'reeling' ? -4 : 0;
-    // Torso (Outfit color)
-    ctx.fillStyle = outfit.color;
-    ctx.fillRect(-9 + lean, -24, 18, 16);
-    ctx.strokeStyle = '#161926';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(-9 + lean, -24, 18, 16);
-    if (outfit.id === 2) {
-      // Sailor stripes
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(-8 + lean, -20, 16, 3);
-      ctx.fillRect(-8 + lean, -14, 16, 3);
-    } else if (outfit.id === 3) {
-      // Gold trim
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(-2 + lean, -23, 4, 14);
-    }
-    // Head
-    ctx.fillStyle = '#f7cba4';
-    ctx.fillRect(-7 + lean, -37, 14, 13);
-    ctx.strokeRect(-7 + lean, -37, 14, 13);
-    // Eyes or Sunglasses!
+    // Rosy cheek + smile
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(bx + 4.5, -31.5, 2.2, 1.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(bx + 2, -31.5, 2.4, 0.2, 1.4);
+    ctx.stroke();
+
+    // Eyes or Cool Aviator Sunglasses
     if (hasAcc('sunglasses')) {
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(-5 + lean, -33, 12, 4);
+      ctx.beginPath();
+      ctx.roundRect(bx - 2, -36.5, 10, 4.6, 2);
+      ctx.fill();
       ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(-4 + lean, -32, 3, 2);
-      ctx.fillRect(2 + lean, -32, 3, 2);
+      ctx.fillRect(bx - 0.5, -35.5, 3, 2);
+      ctx.fillRect(bx + 4, -35.5, 3, 2);
     } else {
       ctx.fillStyle = '#161926';
-      ctx.fillRect(-2 + lean, -32, 2, 3);
-      ctx.fillRect(3 + lean, -32, 2, 3);
-    }
-    // Hat
-    if (hat.id === 0) {
-      // Conical Nón Lá
-      ctx.fillStyle = '#f2cf7e';
       ctx.beginPath();
-      ctx.moveTo(-16 + lean, -35);
-      ctx.lineTo(0 + lean, -49);
-      ctx.lineTo(16 + lean, -35);
-      ctx.closePath();
+      ctx.arc(bx + 0.5, -34.5, 1.6, 0, Math.PI * 2);
+      ctx.arc(bx + 5, -34.5, 1.6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
-    } else if (hat.id === 1) {
-      // Red Baseball Cap
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(-8 + lean, -43, 16, 7);
-      ctx.strokeRect(-8 + lean, -43, 16, 7);
-      ctx.fillRect(4 + lean, -39, 9, 3);
-    } else if (hat.id === 2) {
-      // Captain Hat
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(-9 + lean, -45, 18, 8);
-      ctx.strokeRect(-9 + lean, -45, 18, 8);
-      ctx.fillStyle = '#1e3a8a';
-      ctx.fillRect(-8 + lean, -39, 18, 3);
-      ctx.fillStyle = '#ffd859';
-      ctx.fillRect(-2 + lean, -43, 4, 3);
-    } else {
-      // Sea King Golden Crown
-      ctx.fillStyle = '#ffd859';
-      ctx.beginPath();
-      ctx.moveTo(-9 + lean, -37);
-      ctx.lineTo(-9 + lean, -47);
-      ctx.lineTo(-4 + lean, -42);
-      ctx.lineTo(0 + lean, -49);
-      ctx.lineTo(4 + lean, -42);
-      ctx.lineTo(9 + lean, -47);
-      ctx.lineTo(9 + lean, -37);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx + 0.8, -35.4, 0.9, 0.9);
+      ctx.fillRect(bx + 5.3, -35.4, 0.9, 0.9);
     }
 
-    // 2. Vessel Hull (4 Distinct Boat Tiers!)
-    if (vessel.id === 0) {
-      // Classic wooden rowboat
-      ctx.fillStyle = '#8c5a2b';
+    // Arm reaching forward to hold fishing rod
+    ctx.strokeStyle = outfit.color;
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(bx + 4, -20);
+    ctx.quadraticCurveTo(bx + 10, -17, 11, -18);
+    ctx.stroke();
+    ctx.fillStyle = '#f5c29b';
+    ctx.beginPath();
+    ctx.arc(11.5, -18, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Detailed Hats
+    ctx.strokeStyle = '#182233';
+    ctx.lineWidth = 1.5;
+    if (hat.id === 0) {
+      // Woven Vietnamese Nón Lá with chin strap
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(-30, -8);
-      ctx.lineTo(30, -8);
-      ctx.lineTo(22, 8);
-      ctx.lineTo(-22, 8);
+      ctx.moveTo(bx - 4, -38);
+      ctx.quadraticCurveTo(bx, -27, bx + 4, -38);
+      ctx.stroke();
+      ctx.fillStyle = '#f4d37e';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(bx - 16, -37);
+      ctx.quadraticCurveTo(bx, -54, bx + 16, -37);
+      ctx.quadraticCurveTo(bx, -35, bx - 16, -37);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else if (vessel.id === 1) {
-      // Sleek Red & White Speedboat
+      ctx.strokeStyle = 'rgba(180, 120, 40, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(bx - 10, -40);
+      ctx.lineTo(bx + 10, -40);
+      ctx.stroke();
+    } else if (hat.id === 1) {
+      // Curved Red Baseball Cap
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(bx, -38, 8.8, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#b91c1c';
+      ctx.beginPath();
+      ctx.ellipse(bx + 8, -38, 6.5, 2.2, 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(bx + 2, -41.5, 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (hat.id === 2) {
+      // White & Gold Naval Captain Hat
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
-      ctx.moveTo(-34, -8);
-      ctx.lineTo(38, -10);
-      ctx.lineTo(26, 8);
-      ctx.lineTo(-30, 8);
+      ctx.moveTo(bx - 10, -43);
+      ctx.quadraticCurveTo(bx, -49, bx + 11, -43);
+      ctx.lineTo(bx + 8, -37);
+      ctx.lineTo(bx - 8, -37);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(bx - 8, -40, 16, 3.5);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(bx + 6, -37.5, 6, 2, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd859';
+      ctx.beginPath();
+      ctx.arc(bx + 1, -42.5, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Jeweled Sea King Crown
+      ctx.fillStyle = '#ffd859';
+      ctx.beginPath();
+      ctx.moveTo(bx - 9, -38);
+      ctx.lineTo(bx - 10, -48);
+      ctx.lineTo(bx - 4, -43);
+      ctx.lineTo(bx, -51);
+      ctx.lineTo(bx + 4, -43);
+      ctx.lineTo(bx + 10, -48);
+      ctx.lineTo(bx + 9, -38);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#ef4444';
-      ctx.fillRect(-30, -5, 60, 4);
-      // Outboard motor
-      ctx.fillStyle = '#334155';
-      ctx.fillRect(-38, -10, 6, 12);
-    } else if (vessel.id === 2) {
-      // Deep-Sea Fishing Trawler with Cabin
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(-34, -30, 22, 22);
-      ctx.strokeRect(-34, -30, 22, 22);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(-28, -26, 12, 9);
-      ctx.fillStyle = '#1d4ed8';
       ctx.beginPath();
-      ctx.moveTo(-40, -10);
-      ctx.lineTo(42, -12);
-      ctx.lineTo(30, 9);
-      ctx.lineTo(-36, 9);
+      ctx.arc(bx, -42, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(bx - 5.5, -41.5, 1.5, 0, Math.PI * 2);
+      ctx.arc(bx + 5.5, -41.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // --- 2. Detailed Multi-Tier Vessels ---
+    ctx.strokeStyle = '#161f2e';
+    ctx.lineWidth = 1.8;
+    if (vessel.id === 0) {
+      // Curved Wooden Rowboat with planks, gunwale rim & resting oar
+      ctx.fillStyle = '#9a6230';
+      ctx.beginPath();
+      ctx.moveTo(-32, -9);
+      ctx.quadraticCurveTo(0, -5, 34, -10);
+      ctx.quadraticCurveTo(28, 9, 16, 10);
+      ctx.lineTo(-18, 10);
+      ctx.quadraticCurveTo(-29, 8, -32, -9);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#fde047';
+      // Plank grain & rim
+      ctx.strokeStyle = '#5c3415';
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.arc(38, -10, 3, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // Royal Gold & White Yacht
+      ctx.moveTo(-26, 0);
+      ctx.quadraticCurveTo(0, 2, 27, -1);
+      ctx.moveTo(-22, 5);
+      ctx.quadraticCurveTo(0, 6.5, 22, 4.5);
+      ctx.stroke();
+      ctx.fillStyle = '#c48a4e';
+      ctx.fillRect(-32, -10, 66, 3.5);
+      // Small wooden oar tucked at stern
+      ctx.strokeStyle = '#d4a359';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-14, -7);
+      ctx.lineTo(-34, 4);
+      ctx.stroke();
+    } else if (vessel.id === 1) {
+      // Sleek Red & White Speedboat with Windshield & Outboard Engine
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
-      ctx.moveTo(-42, -12);
-      ctx.lineTo(48, -14);
+      ctx.moveTo(-36, -8);
+      ctx.lineTo(24, -10);
+      ctx.quadraticCurveTo(42, -11, 44, -4);
+      ctx.quadraticCurveTo(34, 9, 18, 10);
+      ctx.lineTo(-32, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Racing red stripe
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(-34, -3);
+      ctx.lineTo(39, -5);
+      ctx.lineTo(35, 1);
+      ctx.lineTo(-33, 2);
+      ctx.closePath();
+      ctx.fill();
+      // Tinted windshield
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(12, -10);
+      ctx.lineTo(22, -20);
+      ctx.lineTo(28, -10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Outboard engine
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(-42, -14, 9, 18, 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-41, -13, 7, 4);
+    } else if (vessel.id === 2) {
+      // Deep-Sea Fishing Trawler with Cabin, Radar, Lifebuoy & Bow Lamp
+      // Wheelhouse cabin
+      ctx.fillStyle = '#f1f5f9';
+      ctx.beginPath();
+      ctx.roundRect(-35, -34, 24, 24, [4, 4, 0, 0]);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(-31, -29, 8, 9);
+      ctx.fillRect(-20, -29, 7, 9);
+      // Roof radar mast
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-23, -34);
+      ctx.lineTo(-23, -44);
+      ctx.moveTo(-28, -42);
+      ctx.lineTo(-18, -42);
+      ctx.stroke();
+      // Heavy navy & red waterline hull
+      ctx.fillStyle = '#1e40af';
+      ctx.strokeStyle = '#161f2e';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-42, -11);
+      ctx.lineTo(36, -13);
+      ctx.quadraticCurveTo(47, -14, 46, -4);
       ctx.lineTo(34, 10);
-      ctx.lineTo(-38, 10);
+      ctx.lineTo(-37, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-38, 4, 74, 5);
+      // Orange lifebuoy on hull
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(-16, -2, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+      // Warm bow headlight
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(41, -10, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Royal Gold & Pearl Yacht with Upper Deck, Panoramic Glass & Fluttering Pennant
+      // Upper luxury lounge
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(-38, -12);
+      ctx.lineTo(-30, -32);
+      ctx.lineTo(-6, -32);
+      ctx.lineTo(4, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Panoramic cyan cabin glass
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.moveTo(-32, -16);
+      ctx.lineTo(-26, -28);
+      ctx.lineTo(-8, -28);
+      ctx.lineTo(-2, -16);
+      ctx.closePath();
+      ctx.fill();
+      // Fluttering gold pennant on roof
+      ctx.strokeStyle = '#ffd859';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-22, -32);
+      ctx.lineTo(-22, -45);
+      ctx.stroke();
+      ctx.fillStyle = '#ffd859';
+      ctx.beginPath();
+      ctx.moveTo(-22, -45);
+      ctx.lineTo(-36, -41 + Math.sin(clock * 8) * 2.5);
+      ctx.lineTo(-22, -37);
+      ctx.closePath();
+      ctx.fill();
+      // Sculpted pearl yacht hull + gold trim
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#161f2e';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-44, -12);
+      ctx.lineTo(38, -15);
+      ctx.quadraticCurveTo(54, -16, 52, -5);
+      ctx.quadraticCurveTo(42, 10, 26, 11);
+      ctx.lineTo(-39, 11);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#ffd859';
-      ctx.fillRect(-38, -6, 76, 5);
-      // Luxury glass deck cabin
-      ctx.fillStyle = '#0ea5e9';
-      ctx.beginPath();
-      ctx.moveTo(-36, -12);
-      ctx.lineTo(-26, -28);
-      ctx.lineTo(-8, -28);
-      ctx.lineTo(-4, -12);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      ctx.fillRect(-41, -6, 86, 4.5);
+      // Porthole lights
+      ctx.fillStyle = '#38bdf8';
+      for (let px = -28; px <= 16; px += 14) {
+        ctx.beginPath();
+        ctx.arc(px, 2, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     ctx.restore();
+  }
+
+  // --- Rich Underwater Scenery: Rocks, Corals, Seaweed, Shipwreck & Long Cung Palace ---
+  function drawUnderwaterWorld(spot) {
+    // 1. Distant Underwater Silhouette: Long Cung Palace (Abyss / Storm) or Sunken Ship (Night / Coral)
+    if (spot.id === 'abyss' || spot.id === 'storm') {
+      const px = 215, py = H - 102;
+      ctx.save();
+      ctx.globalAlpha = spot.id === 'abyss' ? 0.85 : 0.45;
+      // Glowing aura behind Dragon Palace (Long Cung)
+      const pg = ctx.createRadialGradient(px, py - 55, 10, px, py - 55, 115);
+      pg.addColorStop(0, 'rgba(255, 216, 89, 0.28)');
+      pg.addColorStop(0.5, 'rgba(34, 211, 238, 0.16)');
+      pg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(px, py - 55, 115, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Palace stone base platform
+      ctx.fillStyle = '#132847';
+      ctx.fillRect(px - 88, py - 12, 176, 22);
+      // Pillars (crimson & gold)
+      for (const ox of [-64, -32, 32, 64]) {
+        ctx.fillStyle = '#7f1d1d';
+        ctx.fillRect(px + ox - 4, py - 56, 8, 44);
+        ctx.fillStyle = '#eab308';
+        ctx.fillRect(px + ox - 5, py - 58, 10, 4);
+      }
+      // Glowing Palace Gate & Pearl
+      ctx.fillStyle = '#0e7490';
+      ctx.beginPath();
+      ctx.arc(px, py - 12, 22, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(px, py - 38, 6 + Math.sin(clock * 3) * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Lower curved pagoda roof
+      ctx.fillStyle = '#1e3a5f';
+      ctx.strokeStyle = '#ffd859';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(px - 96, py - 54);
+      ctx.quadraticCurveTo(px - 70, py - 66, px - 52, py - 74);
+      ctx.lineTo(px + 52, py - 74);
+      ctx.quadraticCurveTo(px + 70, py - 66, px + 96, py - 54);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Upper pavilion tier + roof
+      ctx.fillStyle = '#172e4f';
+      ctx.fillRect(px - 36, py - 98, 72, 24);
+      ctx.fillStyle = '#1e3a5f';
+      ctx.beginPath();
+      ctx.moveTo(px - 56, py - 94);
+      ctx.quadraticCurveTo(px, py - 124, px + 56, py - 94);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Golden dragon spire finial
+      ctx.fillStyle = '#ffd859';
+      ctx.beginPath();
+      ctx.arc(px, py - 114, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (spot.id === 'night' || spot.id === 'coral') {
+      // Sunken wooden shipwreck hull silhouette on seabed
+      ctx.save();
+      ctx.globalAlpha = 0.42;
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(260, H - 94);
+      ctx.lineTo(368, H - 108);
+      ctx.lineTo(352, H - 80);
+      ctx.lineTo(270, H - 80);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(318, H - 100);
+      ctx.lineTo(310, H - 165);
+      ctx.moveTo(290, H - 140);
+      ctx.lineTo(334, H - 148);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. Layered Seabed Terrain + Boulders
+    ctx.fillStyle = '#071524';
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    ctx.lineTo(0, H - 94);
+    ctx.quadraticCurveTo(105, H - 118, 215, H - 96);
+    ctx.quadraticCurveTo(330, H - 120, W, H - 90);
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sculpted Seabed Rocks (left & right clusters)
+    const rocks = [
+      [34, H - 92, 26, 15, '#1b3554'],
+      [62, H - 88, 18, 11, '#24456b'],
+      [355, H - 92, 30, 17, '#1b3554'],
+      [392, H - 86, 22, 13, '#24456b'],
+      [175, H - 88, 20, 10, '#162d47']
+    ];
+    rocks.forEach(([rx, ry, rw, rh, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.ellipse(rx, ry, rw, rh, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(145, 212, 255, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(rx - rw * 0.2, ry - rh * 0.45, rw * 0.4, rh * 0.22, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 3. Vibrant Multi-Species Coral Reefs (present across ocean maps, rich colors!)
+    const coralSets = spot.id === 'village'
+      ? [[48, '#4ade80'], [372, '#34d399']]
+      : [[42, '#fb7185'], [104, '#f59e0b'], [285, '#c084fc'], [348, '#f43f5e'], [396, '#22d3ee']];
+    coralSets.forEach(([cx, col], idx) => {
+      const cy = H - 88 - (idx % 2) * 4;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx, cy - 28);
+      ctx.moveTo(cx, cy - 12);
+      ctx.lineTo(cx - 11, cy - 24);
+      ctx.moveTo(cx, cy - 16);
+      ctx.lineTo(cx + 11, cy - 27);
+      ctx.stroke();
+      // Glowing coral polyps
+      ctx.fillStyle = '#fff';
+      ctx.globalAlpha = 0.65;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 29, 2, 0, Math.PI * 2);
+      ctx.arc(cx - 11, cy - 25, 1.8, 0, Math.PI * 2);
+      ctx.arc(cx + 11, cy - 28, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    // Seafloor Starfish & Pearl Clam
+    ctx.fillStyle = '#fb923c';
+    ctx.beginPath();
+    ctx.arc(146, H - 88, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(245, H - 90, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Multi-Layer Swaying Seaweed Forest
+    for (let sx = 14; sx < W; sx += 30) {
+      const sway = Math.sin(clock * (2.0 + currentWeather.wind * 0.5) + sx * 0.12) * 7;
+      const hWeed = 42 + (sx % 4) * 14;
+      ctx.beginPath();
+      ctx.moveTo(sx, H - 84);
+      ctx.quadraticCurveTo(sx + sway, H - 84 - hWeed * 0.55, sx + sway * 1.4, H - 84 - hWeed);
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = spot.id === 'abyss' ? '#4c1d95' : (sx % 2 === 0 ? '#15803d' : '#22c55e');
+      ctx.stroke();
+    }
   }
 
   // --- Main Render ---
@@ -1470,45 +1908,8 @@
     }
     ctx.globalAlpha = 1;
 
-    // Seabed + Coral Reefs (Coral Island) + Seaweed
-    ctx.fillStyle = '#071524';
-    ctx.beginPath();
-    ctx.moveTo(0, H);
-    ctx.lineTo(0, H - 92);
-    ctx.quadraticCurveTo(110, H - 115, 220, H - 94);
-    ctx.quadraticCurveTo(335, H - 118, W, H - 88);
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
-
-    if (spot.id === 'coral') {
-      const corals = [[45, '#fb7185'], [125, '#f59e0b'], [255, '#c084fc'], [365, '#f43f5e']];
-      corals.forEach(([cx, col]) => {
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(cx, H - 86);
-        ctx.lineTo(cx, H - 118);
-        ctx.moveTo(cx, H - 102);
-        ctx.lineTo(cx - 12, H - 116);
-        ctx.moveTo(cx, H - 106);
-        ctx.lineTo(cx + 12, H - 120);
-        ctx.stroke();
-      });
-    }
-
-    for (let sx = 18; sx < W; sx += 36) {
-      const sway = Math.sin(clock * (2.1 + currentWeather.wind * 0.6) + sx * 0.1) * 7;
-      const hWeed = 44 + (sx % 3) * 16;
-      ctx.beginPath();
-      ctx.moveTo(sx, H - 84);
-      ctx.quadraticCurveTo(sx + sway, H - 84 - hWeed * 0.55, sx + sway * 1.4, H - 84 - hWeed);
-      ctx.lineWidth = 4;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = spot.id === 'abyss' ? '#3b2478' : (sx % 2 === 0 ? '#1e6b4f' : '#2b8a62');
-      ctx.stroke();
-    }
+    // Seabed + Rocks + Corals + Shipwreck / Long Cung Palace + Seaweed
+    drawUnderwaterWorld(spot);
 
     // Bubbles
     ctx.strokeStyle = 'rgba(200, 240, 255, 0.42)';
@@ -1869,7 +2270,7 @@
           const card = document.createElement('div');
           card.className = 'sheet-card';
           card.innerHTML = `
-            <div class="card-art"><div style="width:28px;height:28px;">${ICONS[iconKey]}</div></div>
+            <div class="card-art"><div style="width:20px;height:20px;">${ICONS[iconKey]}</div></div>
             <div class="card-info"><h4>${it.name}</h4><p>${it.desc}</p></div>
             <button class="act-btn ${eq ? 'muted' : (owned ? 'blue' : 'gold')}">
               ${eq ? 'Đang dùng' : (owned ? 'Trang bị' : `${it.cost} Xu`)}
@@ -1908,7 +2309,7 @@
           const card = document.createElement('div');
           card.className = 'sheet-card';
           card.innerHTML = `
-            <div class="card-art"><div style="width:28px;height:28px;">${ICONS[b.icon]}</div></div>
+            <div class="card-art"><div style="width:20px;height:20px;">${ICONS[b.icon]}</div></div>
             <div class="card-info"><h4>${b.name} (Có: ${cnt})</h4><p>${b.desc}</p></div>
             <button class="act-btn green">${b.cost} Xu</button>
           `;
@@ -1930,7 +2331,7 @@
           const card = document.createElement('div');
           card.className = 'sheet-card';
           card.innerHTML = `
-            <div class="card-art"><div style="width:28px;height:28px;">${ICONS.acc}</div></div>
+            <div class="card-art"><div style="width:20px;height:20px;">${ICONS.acc}</div></div>
             <div class="card-info"><h4>${a.name}</h4><p>${a.desc}</p></div>
             <button class="act-btn ${owned ? 'muted' : 'gold'}">${owned ? 'Đã sở hữu' : `${a.cost} Xu`}</button>
           `;
