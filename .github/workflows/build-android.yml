@@ -2,7 +2,7 @@ name: Build Android APK & AAB
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, icon-r01-1.1.5 ]
   workflow_dispatch:
 
 jobs:
@@ -38,13 +38,18 @@ jobs:
             sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/' "$MANIFEST"
           fi
 
-      - name: Copy app launcher icons
+      - name: Verify launcher icon dimensions
         run: |
-          for DIR in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
-            mkdir -p "$DIR"
-            cp www/icons/icon-192.png "$DIR/ic_launcher.png"
-            cp www/icons/icon-192.png "$DIR/ic_launcher_round.png"
-          done
+          python3 - <<'PY'
+          import pathlib, struct
+          base = pathlib.Path("android/app/src/main/res")
+          for d, legacy, adaptive in [("mdpi",48,108),("hdpi",72,162),("xhdpi",96,216),("xxhdpi",144,324),("xxxhdpi",192,432)]:
+              for name, n in [("ic_launcher.png",legacy),("ic_launcher_round.png",legacy),("ic_launcher_foreground.png",adaptive)]:
+                  p = base / ("mipmap-"+d) / name
+                  h = p.read_bytes()[:24]
+                  assert h[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", h[16:24]) == (n,n), str(p)
+          print("All 15 launcher assets have correct dimensions")
+          PY
 
       - name: Build Debug APK
         working-directory: android
